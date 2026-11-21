@@ -1,9 +1,17 @@
+/**
+ * src/components/ui/input.tsx
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import React from 'react';
 import { cn } from '@utils';
 import { colorForVariant, controlClasses, inputAccentClasses } from './variants';
 import type { ControlVariant, UiSize } from './variants';
 
-/** Applies control styles and forwards the input element ref.
+/**
+ * Applies control styles and forwards the input element ref.
  * @param className - Additional classes merged into the control styles.
  * @param size - Input height and spacing preset.
  * @param variant - Semantic control color and treatment.

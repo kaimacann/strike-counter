@@ -1,16 +1,13 @@
 /**
+ * config/tailwind.preset.ts
  * tailwind.preset.ts
- *
  * @file Tailwind CSS Preset
- *
  * This file defines a reusable Tailwind CSS config preset.
  * It includes a custom theme with color palettes, font families,
  * animations, and other design tokens. It also configures several
  * Tailwind CSS plugins to extend the framework's functionality.
- *
  * This preset is intended to be used in the main `tailwind.config.js`
  * file to ensure a consistent design system across the project.
- *
  * @see https://tailwindcss.com/docs/presets
  */
 
@@ -35,7 +32,8 @@ HELPERS
 const legacyColorLevels = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 const colorLevels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 
-/** Creates an opacity-aware color callback for a CSS RGB custom property.
+/**
+ * Creates an opacity-aware color callback for a CSS RGB custom property.
  * @param variable - Custom property holding the RGB channel values.
  * @returns A Tailwind color callback using the requested opacity.
  */
@@ -43,20 +41,23 @@ function applyOpacityValue(variable: string): (prop: Partial<{ opacityVariable: 
 	return (prop: Partial<{ opacityVariable: string; opacityValue: number }>): string => `rgb(var(${variable}) / ${prop?.opacityValue || '100'})`;
 }
 
-/** Builds a color scale from legacy and numbered custom properties.
+/**
+ * Builds a color scale from legacy and numbered custom properties.
  * @param name - Prefix used for the palette's custom properties.
  * @param includeLegacy - Whether to include the older hundred-step names.
  * @returns Tailwind color callbacks keyed by their scale steps.
  */
 function colorScale(name: string, includeLegacy = false): Record<number, ReturnType<typeof applyOpacityValue>> {
-	/** Maps one hundred-step palette token to its Tailwind opacity callback.
+	/**
+	 * Maps one hundred-step palette token to its Tailwind opacity callback.
 	 * @param n - Legacy color level such as 50 or 500.
 	 * @returns The numeric level and callback for its legacy custom property.
 	 */
 	function toLegacyColorEntry(n: (typeof legacyColorLevels)[number]): readonly [number, ReturnType<typeof applyOpacityValue>] {
 		return [n, applyOpacityValue(`--${name}${n}`)];
 	}
-	/** Maps one numbered palette token to its Tailwind opacity callback.
+	/**
+	 * Maps one numbered palette token to its Tailwind opacity callback.
 	 * @param n - Numbered color level from 1 through 12.
 	 * @returns The level and callback for its numbered custom property.
 	 */
@@ -66,7 +67,8 @@ function colorScale(name: string, includeLegacy = false): Record<number, ReturnT
 	return Object.fromEntries([...(includeLegacy ? legacyColorLevels.map(toLegacyColorEntry) : []), ...colorLevels.map(toNumberedColorEntry)]);
 }
 
-/** Creates Tailwind grid-span values for each integer in the inclusive range.
+/**
+ * Creates Tailwind grid-span values for each integer in the inclusive range.
  * @param start - First span size to include.
  * @param end - Last span size to include.
  * @returns Grid span utilities keyed by their `span-N` names.
@@ -80,7 +82,8 @@ function gridSpans(start: number, end: number): Record<string, string> {
 	);
 }
 
-/** Creates numeric grid-line utilities for each integer in the inclusive range.
+/**
+ * Creates numeric grid-line utilities for each integer in the inclusive range.
  * @param start - First grid line to include.
  * @param end - Last grid line to include.
  * @returns Grid line utilities keyed by their numeric line names.

@@ -1,10 +1,18 @@
+/**
+ * src/components/ui/button.tsx
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@utils';
 import { ACTION_CLASSES, BUTTON_VARIANTS, normalizeActionSize, normalizeActionVariant } from './variants';
 import type { ActionVariant, LegacyButtonSize, LegacyButtonVariant, UiSize } from './variants';
 
-/** Builds the button element while forwarding its DOM ref and native attributes.
+/**
+ * Builds the button element while forwarding its DOM ref and native attributes.
  * @param className - Additional classes merged into the action treatment.
  * @param variant - Current or compatibility action style.
  * @param size - Current or compatibility control size.

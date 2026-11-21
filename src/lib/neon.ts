@@ -1,10 +1,15 @@
+/**
+ * src/lib/neon.ts
+ */
 /*//////////////////////////////////////////////////
 REGEX
 //////////////////////////////////////////////////*/
 const U_REGEX = /\/+$/u;
 const SHARED_REGEX = /^\/+/;
 
-/** Neon Auth session shape returned by the browser session endpoint. */
+/**
+ * Neon Auth session shape returned by the browser session endpoint.
+ */
 type AuthSession = { user: { id: string; name?: string; email: string } };
 
 const authUrl = import.meta.env.PUBLIC_NEON_AUTH_URL?.replace(U_REGEX, '');
@@ -12,7 +17,8 @@ const dataApiUrl = import.meta.env.PUBLIC_NEON_DATA_API_URL?.replace(U_REGEX, ''
 
 export const neonIsConfigured = Boolean(authUrl && dataApiUrl);
 
-/** Sends a same-origin-credentialed request to the configured Neon Auth API.
+/**
+ * Sends a same-origin-credentialed request to the configured Neon Auth API.
  * @param path Endpoint path relative to the configured auth service.
  * @param body Optional JSON request payload; supplying it selects the POST method.
  * @returns The response body parsed as the requested result type.
@@ -45,7 +51,8 @@ export async function getNeonSession(): Promise<AuthSession | null> {
 	return session?.user?.id && session.user.email ? session : null;
 }
 
-/** Sends an authenticated request to the configured Neon Data API.
+/**
+ * Sends an authenticated request to the configured Neon Data API.
  * @param path Resource path relative to the configured data API.
  * @param init Optional fetch settings such as the method, headers, and request body.
  * @returns The response body parsed as the requested result type.

@@ -1,3 +1,10 @@
+/**
+ * src/components/Marquee.tsx
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import React, { useEffect, useRef, useState } from 'react';
 import { cn } from '@utils';
 
@@ -35,7 +42,9 @@ export default function Marquee({
 
 	// Keep enough repeated content to cover the measured viewport.
 	useEffect((): (() => void) => {
-		/** Measures both elements before changing the repeated content count. */
+		/**
+		 * Measures both elements before changing the repeated content count.
+		 */
 		function measure(): void {
 			const viewportWidth = viewportRef.current?.clientWidth ?? 0;
 			const itemWidth = sampleRef.current?.getBoundingClientRect().width ?? 0;
@@ -52,7 +61,8 @@ export default function Marquee({
 		return () => observer.disconnect();
 	}, [content]);
 
-	/** Renders one repeated group with the measured number of content copies.
+	/**
+	 * Renders one repeated group with the measured number of content copies.
 	 * @param group - Group index used for the React key.
 	 * @returns The repeated content group.
 	 */

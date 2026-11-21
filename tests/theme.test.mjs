@@ -1,3 +1,10 @@
+/**
+ * tests/theme.test.mjs
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -16,7 +23,8 @@ const [css, layout, scoreboard, imgTheme, accountGate, marquee, variants] = awai
 	readFile(new URL('../src/components/Marquee.tsx', import.meta.url), 'utf8'),
 	readFile(new URL('../src/components/ui/variants.ts', import.meta.url), 'utf8'),
 ]);
-/** Reads one CSS RGB theme token as numeric channel values.
+/**
+ * Reads one CSS RGB theme token as numeric channel values.
  * @param name - CSS token suffix such as `primary-1`.
  * @returns The token's red, green, and blue channel values.
  */
@@ -28,7 +36,8 @@ function token(name) {
 	return channels;
 }
 
-/** Converts an sRGB color's three channels into relative luminance.
+/**
+ * Converts an sRGB color's three channels into relative luminance.
  * @param rgb - Three channel color with each value from zero to 255.
  * @returns Relative luminance from zero to one.
  */
@@ -38,7 +47,8 @@ function luminance(rgb) {
 	return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
 }
 
-/** Orders two luminance values from brightest to darkest.
+/**
+ * Orders two luminance values from brightest to darkest.
  * @param l - First luminance value to compare.
  * @param r - Second luminance value to compare.
  * @returns Negative when right is brighter, positive when left is brighter, or zero when equal.
@@ -47,7 +57,8 @@ function compBrightness(l, r) {
 	return r - l;
 }
 
-/** Calculates the WCAG contrast ratio for two RGB colors.
+/**
+ * Calculates the WCAG contrast ratio for two RGB colors.
  * @param a - First color's RGB channels.
  * @param b - Second color's RGB channels.
  * @returns Contrast ratio, where one is no contrast and 21 is maximum.
@@ -58,6 +69,10 @@ function contrast(a, b) {
 }
 
 // Confirms every primary and secondary light-scale token is defined.
+/*//////////////////////////////////////////////////
+TESTS
+//////////////////////////////////////////////////*/
+
 test('primary and secondary Radix-style scales define all twelve light tokens', () => {
 	for (const scale of ['primary', 'secondary']) {
 		for (let step = 1; step <= 12; step += 1) assert.match(css, new RegExp(`--${scale}-${step}:\\s*\\d{1,3} \\d{1,3} \\d{1,3}`));

@@ -1,3 +1,10 @@
+/**
+ * tests/scoreboard-share.test.mjs
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
@@ -10,6 +17,10 @@ const { outputText } = ts.transpileModule(await readFile(new URL('../src/lib/sco
 const { persistShareAndCopyLink } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 
 // Confirms a failed clipboard operation does not turn a saved invitation into a share failure.
+/*//////////////////////////////////////////////////
+TESTS
+//////////////////////////////////////////////////*/
+
 test('clipboard failure is separated from invitation persistence', async () => {
 	const actions = [];
 	assert.equal(

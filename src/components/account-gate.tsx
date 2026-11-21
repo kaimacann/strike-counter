@@ -1,3 +1,10 @@
+/**
+ * src/components/account-gate.tsx
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import { useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { Toaster } from 'sonner';
 import { notifyError } from '../lib/error-notifications';

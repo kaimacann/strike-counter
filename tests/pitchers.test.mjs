@@ -1,8 +1,19 @@
+/**
+ * tests/pitchers.test.mjs
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { clampStrikeCount, coercePitchers } from '../src/lib/pitchers.ts';
 
 // Confirms API pitcher data is validated and normalized before use.
+/*//////////////////////////////////////////////////
+TESTS
+//////////////////////////////////////////////////*/
+
 test('scoreboard pitcher data is validated and normalized', () => {
 	assert.deepEqual(
 		coercePitchers({
