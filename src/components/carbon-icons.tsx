@@ -1,3 +1,10 @@
+/**
+ * src/components/carbon-icons.tsx
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import type { SVGProps } from 'react';
 
 const THIRTY_NUMERAL_PATH =
@@ -42,7 +49,8 @@ export function CarbonIcon({
 	);
 }
 
-/** Renders one SVG path from a Carbon icon definition.
+/**
+ * Renders one SVG path from a Carbon icon definition.
  * @param p - SVG path data.
  * @param i - Path position in the icon's ordered path list.
  * @returns A keyed SVG path element.

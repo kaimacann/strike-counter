@@ -1,17 +1,36 @@
+/**
+ * src/components/ui/variants.ts
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import { cva } from 'class-variance-authority';
 
-/** Semantic color families supported by scoreboard controls. */
+/**
+ * Semantic color families supported by scoreboard controls.
+ */
 export type UiColor = 'primary' | 'secondary' | 'gray' | 'destructive';
-/** Treatments available within an action or surface family. */
+/**
+ * Treatments available within an action or surface family.
+ */
 export type UiType = 'default' | 'outline' | 'ghost' | 'tonal' | 'saturated' | 'underline';
-/** Supported control dimensions from compact to prominent. */
+/**
+ * Supported control dimensions from compact to prominent.
+ */
 export type UiSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
-/** Valid style keys for buttons and links. */
+/**
+ * Valid style keys for buttons and links.
+ */
 export type ActionVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'saturated'>}`;
-/** Valid style keys for inputs and other interactive controls. */
+/**
+ * Valid style keys for inputs and other interactive controls.
+ */
 export type ControlVariant = UiColor | `${UiColor}-${Extract<UiType, 'outline' | 'ghost' | 'tonal'>}`;
-/** Valid style keys for non-interactive content surfaces. */
+/**
+ * Valid style keys for non-interactive content surfaces.
+ */
 export type SurfaceVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'underline'>}`;
 
 export const ACTION_CLASSES = {
@@ -93,7 +112,8 @@ export const BUTTON_VARIANTS = cva(
 	},
 );
 
-/** Builds width, state, visual, and size classes for an input-like control.
+/**
+ * Builds width, state, visual, and size classes for an input-like control.
  * @param variant - Semantic control treatment.
  * @param size - Control height and spacing preset.
  * @returns Tailwind classes for the complete control.
@@ -107,7 +127,8 @@ export function controlClasses(variant: ControlVariant = 'primary', size: UiSize
 }
 
 // hygiene-ignore single-use -- Exported class builder is available to other UI consumers.
-/** Builds the border and palette classes for a content surface.
+/**
+ * Builds the border and palette classes for a content surface.
  * @param variant - Semantic surface treatment.
  * @returns Tailwind classes for the selected surface.
  */
@@ -119,7 +140,8 @@ export function surfaceClasses(variant: SurfaceVariant = 'gray'): string {
 export const inputAccentClasses: Record<UiColor, string> = { primary: 'accent-cyan-700', secondary: 'accent-yellow-600', gray: 'accent-gray-600', destructive: 'accent-rose-700' };
 
 // hygiene-ignore single-use -- Exported variant parser is part of the UI variant API.
-/** Reads the color family from an action, control, or surface key.
+/**
+ * Reads the color family from an action, control, or surface key.
  * @param variant - Full semantic variant key.
  * @returns The primary color-family segment.
  */
@@ -127,13 +149,18 @@ export function colorForVariant(variant: ActionVariant | ControlVariant | Surfac
 	return variant.split('-')[0] as UiColor;
 }
 
-/** Legacy button variant names accepted at compatibility boundaries. */
+/**
+ * Legacy button variant names accepted at compatibility boundaries.
+ */
 export type LegacyButtonVariant = 'account' | 'outline' | 'tonal-secondary' | 'underline';
-/** Legacy size names accepted at compatibility boundaries. */
+/**
+ * Legacy size names accepted at compatibility boundaries.
+ */
 export type LegacyButtonSize = 'default' | 'icon' | 'link';
 
 // hygiene-ignore single-use -- Exported compatibility mapper preserves the button API.
-/** Maps old button treatments onto the current semantic action names.
+/**
+ * Maps old button treatments onto the current semantic action names.
  * @param variant - Current or legacy action treatment.
  * @returns A valid current action variant.
  */
@@ -146,7 +173,8 @@ export function normalizeActionVariant(variant: ActionVariant | LegacyButtonVari
 }
 
 // hygiene-ignore single-use -- Exported compatibility mapper preserves the button API.
-/** Maps old button dimensions onto the current compact-to-prominent scale.
+/**
+ * Maps old button dimensions onto the current compact-to-prominent scale.
  * @param size - Current or legacy button size.
  * @returns A valid current UI size.
  */

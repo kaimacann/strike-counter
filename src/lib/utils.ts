@@ -1,7 +1,15 @@
+/**
+ * src/lib/utils.ts
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-/** Joins conditional class values and removes conflicting Tailwind utilities.
+/**
+ * Joins conditional class values and removes conflicting Tailwind utilities.
  * @param inputs - Class strings or conditional class values.
  * @returns A normalized class string.
  */

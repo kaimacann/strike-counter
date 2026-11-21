@@ -1,4 +1,5 @@
 /**
+ * src/components/scoreboard.tsx
  * astro/src/pages/docs/_custom/scoreboard.tsx
  * Interactive Bridgette strike tracker.
  * Folder boundary: scoreboard custom content; generic Docs state and chrome remain in the parent folder.
@@ -36,17 +37,15 @@ DATA
 
 const ACTION_ADD = '__add_pitcher__';
 const ACTION_DELETE = '__delete_pitcher__';
-/** Neon Data API projection for an account-owned or shared scoreboard. */
+/**
+ * Neon Data API projection for an account-owned or shared scoreboard.
+ */
 type DashboardRec = {
 	id: string;
 	owner_id: string;
 	title: string;
 	pitchers: PitcherData[];
 };
-
-/*//////////////////////////////////////////////////
-HELPERS
-//////////////////////////////////////////////////*/
 
 /*//////////////////////////////////////////////////
 COMPONENT
@@ -86,7 +85,8 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 			break;
 		}
 	}
-	/** Applies a pitcher list and keeps the selected pitcher in that list.
+	/**
+	 * Applies a pitcher list and keeps the selected pitcher in that list.
 	 * @param nPitchers - Updated pitcher records to store in component state.
 	 * @param nId - Preferred pitcher identifier when it remains in the updated list.
 	 */
@@ -97,7 +97,8 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 		setSelId(selectedId || nPitchers[0]?.id || null);
 	}
 
-	/** Saves the current pitcher list to its selected scoreboard.
+	/**
+	 * Saves the current pitcher list to its selected scoreboard.
 	 * @param nPitchers - Pitcher records to persist to the active scoreboard.
 	 */
 	async function persist(nPitchers: PitcherData[]): Promise<void> {
@@ -115,7 +116,8 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 			notifyError('Scoreboard save', caught, 'Failed to sync dashboard.');
 		}
 	}
-	/** Changes the active pitcher’s strike count and persists the result.
+	/**
+	 * Changes the active pitcher’s strike count and persists the result.
 	 * @param amount - One strike to add or remove from the active pitcher.
 	 */
 	function changeStrikes(amount: -1 | 1): void {

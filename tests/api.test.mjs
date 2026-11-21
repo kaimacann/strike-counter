@@ -1,3 +1,10 @@
+/**
+ * tests/api.test.mjs
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -14,6 +21,10 @@ const [schema, client, gate, scoreboard, netlify, errs, boundary, styles] = awai
 ]);
 
 // Checks that scoreboard rows and policies bind access to their account owner.
+/*//////////////////////////////////////////////////
+TESTS
+//////////////////////////////////////////////////*/
+
 test('scoreboard rows have a Neon Auth owner and stay account-scoped', () => {
 	assert.match(schema, /owner_id text NOT NULL DEFAULT \(auth\.user_id\(\)\)/);
 	assert.match(schema, /scoreboards_read_owner_or_strikee[\s\S]*?auth\.user_id\(\)[\s\S]*?is_scoreboard_strikee/);

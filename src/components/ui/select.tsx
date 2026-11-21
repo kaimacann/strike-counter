@@ -1,3 +1,10 @@
+/**
+ * src/components/ui/select.tsx
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import React from 'react';
 import * as Primitive from '@radix-ui/react-select';
 import { cn } from '@utils';
@@ -6,7 +13,8 @@ import type { ControlVariant, SurfaceVariant, UiSize } from './variants';
 
 export const Select = Primitive.Root;
 
-/** Renders the trigger button and forwards remaining Radix trigger attributes.
+/**
+ * Renders the trigger button and forwards remaining Radix trigger attributes.
  * @param className - Additional classes merged into the trigger.
  * @param children - Trigger content such as the selected value and icon.
  * @param variant - Visual control treatment.
@@ -32,7 +40,8 @@ export function SelectTrigger({
 }
 export const SelectValue = Primitive.Value;
 
-/** Renders the portalled options surface with the selected palette treatment.
+/**
+ * Renders the portalled options surface with the selected palette treatment.
  * @param className - Additional classes merged into the options surface.
  * @param children - Option and separator elements.
  * @param variant - Surface color and treatment.
@@ -55,7 +64,8 @@ export function SelectContent({
 		</Primitive.Portal>
 	);
 }
-/** Renders one keyboard-navigable option in the select list.
+/**
+ * Renders one keyboard-navigable option in the select list.
  * @param className - Additional classes merged into the option.
  * @param children - Label displayed for the option.
  * @param attributes - Remaining Radix item attributes.
@@ -75,7 +85,8 @@ export function SelectItem({ className, children, ...attributes }: React.Compone
 	);
 }
 // hygiene-ignore single-use -- Exported separator remains available to select consumers.
-/** Separates groups of options inside the select content.
+/**
+ * Separates groups of options inside the select content.
  * @returns A horizontal Radix separator.
  */
 export function SelectSeparator(): React.JSX.Element {
