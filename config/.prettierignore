@@ -2,3 +2,6 @@
 dist/
 node_modules/
 **/pnpm-lock.yaml
+
+# Keep authored CSS outside Prettier.
+**/*.css
