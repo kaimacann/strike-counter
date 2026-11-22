@@ -18,6 +18,7 @@ import { cn } from '@utils';
  * @param duration - Duration of one animation cycle in milliseconds.
  * @param reverse - Whether the track runs in reverse.
  * @param ariaHidden - Whether to hide the whole marquee from assistive technology.
+ *
  * @returns The measured marquee viewport and its duplicated animated content.
  */
 export default function Marquee({
@@ -62,9 +63,11 @@ export default function Marquee({
 	}, [content]);
 
 	/**
-	 * Renders one repeated group with the measured number of content copies.
-	 * @param group - Group index used for the React key.
-	 * @returns The repeated content group.
+ * Renders one repeated group with the measured number of content copies.
+ *
+ * @param group - Group index used for the React key.
+ *
+ * @returns The repeated content group.
 	 */
 	function renderGroup(group: number): React.JSX.Element {
 		return (

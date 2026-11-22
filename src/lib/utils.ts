@@ -10,7 +10,9 @@ import { twMerge } from 'tailwind-merge';
 
 /**
  * Joins conditional class values and removes conflicting Tailwind utilities.
+ *
  * @param inputs - Class strings or conditional class values.
+ *
  * @returns A normalized class string.
  */
 export function cn(...inputs: ClassValue[]): string {

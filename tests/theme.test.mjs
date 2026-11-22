@@ -25,7 +25,9 @@ const [css, layout, scoreboard, imgTheme, accountGate, marquee, variants] = awai
 ]);
 /**
  * Reads one CSS RGB theme token as numeric channel values.
+ *
  * @param name - CSS token suffix such as `primary-1`.
+ *
  * @returns The token's red, green, and blue channel values.
  */
 function token(name) {
@@ -38,7 +40,9 @@ function token(name) {
 
 /**
  * Converts an sRGB color's three channels into relative luminance.
+ *
  * @param rgb - Three channel color with each value from zero to 255.
+ *
  * @returns Relative luminance from zero to one.
  */
 function luminance(rgb) {
@@ -49,8 +53,10 @@ function luminance(rgb) {
 
 /**
  * Orders two luminance values from brightest to darkest.
+ *
  * @param l - First luminance value to compare.
  * @param r - Second luminance value to compare.
+ *
  * @returns Negative when right is brighter, positive when left is brighter, or zero when equal.
  */
 function compBrightness(l, r) {
@@ -59,8 +65,10 @@ function compBrightness(l, r) {
 
 /**
  * Calculates the WCAG contrast ratio for two RGB colors.
+ *
  * @param a - First color's RGB channels.
  * @param b - Second color's RGB channels.
+ *
  * @returns Contrast ratio, where one is no contrast and 21 is maximum.
  */
 function contrast(a, b) {

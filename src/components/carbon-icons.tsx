@@ -32,8 +32,10 @@ const ICON_PATHS = {
 
 /**
  * Renders a Carbon Design System icon from the extracted dashboard icon set.
+ *
  * @param name - Icon key from the extracted dashboard icon set.
  * @param attrs - SVG attributes forwarded to the icon element.
+ *
  * @returns The requested SVG icon.
  */
 export function CarbonIcon({
@@ -51,8 +53,10 @@ export function CarbonIcon({
 
 /**
  * Renders one SVG path from a Carbon icon definition.
+ *
  * @param p - SVG path data.
  * @param i - Path position in the icon's ordered path list.
+ *
  * @returns A keyed SVG path element.
  */
 function renderIconPath(p: string, i: number): React.JSX.Element {
