@@ -19,8 +19,10 @@ export const neonIsConfigured = Boolean(authUrl && dataApiUrl);
 
 /**
  * Sends a same-origin-credentialed request to the configured Neon Auth API.
+ *
  * @param path Endpoint path relative to the configured auth service.
  * @param body Optional JSON request payload; supplying it selects the POST method.
+ *
  * @returns The response body parsed as the requested result type.
  */
 export async function neonAuth<T>(path: string, body?: Record<string, string>): Promise<T> {
@@ -43,6 +45,7 @@ export async function neonAuth<T>(path: string, body?: Record<string, string>): 
 
 /**
  * Returns the signed-in Neon user, or null when no session is available.
+ *
  * @returns The authenticated session or null when signed out.
  */
 export async function getNeonSession(): Promise<AuthSession | null> {
@@ -53,8 +56,10 @@ export async function getNeonSession(): Promise<AuthSession | null> {
 
 /**
  * Sends an authenticated request to the configured Neon Data API.
+ *
  * @param path Resource path relative to the configured data API.
  * @param init Optional fetch settings such as the method, headers, and request body.
+ *
  * @returns The response body parsed as the requested result type.
  */
 export async function neonData<T>(path: string, init: RequestInit = {}): Promise<T> {

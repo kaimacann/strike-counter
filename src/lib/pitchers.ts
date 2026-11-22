@@ -8,7 +8,9 @@ export type PitcherData = { id: string; name: string; strikes: number };
 
 /**
  * Bounds a strike count to the supported 1–3 range.
+ *
  * @param value - Raw strike count received from state or the API.
+ *
  * @returns The nearest integer clamped to one, two, or three.
  */
 export function clampStrikeCount(value: number): 1 | 2 | 3 {
@@ -18,7 +20,9 @@ export function clampStrikeCount(value: number): 1 | 2 | 3 {
 
 /**
  * Filters an unknown API value into normalized pitcher records.
+ *
  * @param value - Decoded scoreboard response candidate.
+ *
  * @returns Pitchers with trimmed names and bounded strike counts.
  */
 export function coercePitchers(value: unknown): PitcherData[] {

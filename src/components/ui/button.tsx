@@ -13,12 +13,14 @@ import type { ActionVariant, LegacyButtonSize, LegacyButtonVariant, UiSize } fro
 
 /**
  * Builds the button element while forwarding its DOM ref and native attributes.
+ *
  * @param className - Additional classes merged into the action treatment.
  * @param variant - Current or compatibility action style.
  * @param size - Current or compatibility control size.
  * @param asChild - Whether Radix Slot should render the child element.
  * @param attributes - Remaining native button attributes.
  * @param ref - Ref forwarded to the rendered button or slotted child.
+ *
  * @returns The configured button element.
  */
 export const Button = React.forwardRef(function (

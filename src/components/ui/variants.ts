@@ -114,8 +114,10 @@ export const BUTTON_VARIANTS = cva(
 
 /**
  * Builds width, state, visual, and size classes for an input-like control.
+ *
  * @param variant - Semantic control treatment.
  * @param size - Control height and spacing preset.
+ *
  * @returns Tailwind classes for the complete control.
  */
 export function controlClasses(variant: ControlVariant = 'primary', size: UiSize = 'md'): string {
@@ -129,7 +131,9 @@ export function controlClasses(variant: ControlVariant = 'primary', size: UiSize
 // hygiene-ignore single-use -- Exported class builder is available to other UI consumers.
 /**
  * Builds the border and palette classes for a content surface.
+ *
  * @param variant - Semantic surface treatment.
+ *
  * @returns Tailwind classes for the selected surface.
  */
 export function surfaceClasses(variant: SurfaceVariant = 'gray'): string {
@@ -142,7 +146,9 @@ export const inputAccentClasses: Record<UiColor, string> = { primary: 'accent-cy
 // hygiene-ignore single-use -- Exported variant parser is part of the UI variant API.
 /**
  * Reads the color family from an action, control, or surface key.
+ *
  * @param variant - Full semantic variant key.
+ *
  * @returns The primary color-family segment.
  */
 export function colorForVariant(variant: ActionVariant | ControlVariant | SurfaceVariant = 'primary'): UiColor {
@@ -161,7 +167,9 @@ export type LegacyButtonSize = 'default' | 'icon' | 'link';
 // hygiene-ignore single-use -- Exported compatibility mapper preserves the button API.
 /**
  * Maps old button treatments onto the current semantic action names.
+ *
  * @param variant - Current or legacy action treatment.
+ *
  * @returns A valid current action variant.
  */
 export function normalizeActionVariant(variant: ActionVariant | LegacyButtonVariant = 'primary'): ActionVariant {
@@ -175,7 +183,9 @@ export function normalizeActionVariant(variant: ActionVariant | LegacyButtonVari
 // hygiene-ignore single-use -- Exported compatibility mapper preserves the button API.
 /**
  * Maps old button dimensions onto the current compact-to-prominent scale.
+ *
  * @param size - Current or legacy button size.
+ *
  * @returns A valid current UI size.
  */
 export function normalizeActionSize(size: UiSize | LegacyButtonSize = 'md'): UiSize {

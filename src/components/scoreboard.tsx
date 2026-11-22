@@ -86,9 +86,10 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 		}
 	}
 	/**
-	 * Applies a pitcher list and keeps the selected pitcher in that list.
-	 * @param nPitchers - Updated pitcher records to store in component state.
-	 * @param nId - Preferred pitcher identifier when it remains in the updated list.
+ * Applies a pitcher list and keeps the selected pitcher in that list.
+ *
+ * @param nPitchers - Updated pitcher records to store in component state.
+ * @param nId - Preferred pitcher identifier when it remains in the updated list.
 	 */
 	function commit(nPitchers: PitcherData[], nId?: string | null): void {
 		let selectedId: string | null = null;
@@ -98,8 +99,9 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 	}
 
 	/**
-	 * Saves the current pitcher list to its selected scoreboard.
-	 * @param nPitchers - Pitcher records to persist to the active scoreboard.
+ * Saves the current pitcher list to its selected scoreboard.
+ *
+ * @param nPitchers - Pitcher records to persist to the active scoreboard.
 	 */
 	async function persist(nPitchers: PitcherData[]): Promise<void> {
 		try {
@@ -117,8 +119,9 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 		}
 	}
 	/**
-	 * Changes the active pitcher’s strike count and persists the result.
-	 * @param amount - One strike to add or remove from the active pitcher.
+ * Changes the active pitcher’s strike count and persists the result.
+ *
+ * @param amount - One strike to add or remove from the active pitcher.
 	 */
 	function changeStrikes(amount: -1 | 1): void {
 		if (!selPitcher) return;
@@ -391,6 +394,7 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
  *
  * @param account - Signed-in account whose scoreboards are available here.
  * @param signOut - Callback that ends the current account session.
+ *
  * @returns A JSX element representing the strike tracker wrapped in an ErrorBoundary.
  */
 export default function Scoreboard({ account, signOut }: { account: { id: string; email: string }; signOut: () => Promise<void> }): React.JSX.Element {
