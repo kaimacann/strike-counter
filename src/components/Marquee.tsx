@@ -63,11 +63,11 @@ export default function Marquee({
 	}, [content]);
 
 	/**
- * Renders one repeated group with the measured number of content copies.
- *
- * @param group - Group index used for the React key.
- *
- * @returns The repeated content group.
+	 * Renders one repeated group with the measured number of content copies.
+	 *
+	 * @param group - Group index used for the React key.
+	 *
+	 * @returns The repeated content group.
 	 */
 	function renderGroup(group: number): React.JSX.Element {
 		return (

@@ -53,21 +53,21 @@ function applyOpacityValue(variable: string): (prop: Partial<{ opacityVariable: 
  */
 function colorScale(name: string, includeLegacy = false): Record<number, ReturnType<typeof applyOpacityValue>> {
 	/**
- * Maps one hundred-step palette token to its Tailwind opacity callback.
- *
- * @param n - Legacy color level such as 50 or 500.
- *
- * @returns The numeric level and callback for its legacy custom property.
+	 * Maps one hundred-step palette token to its Tailwind opacity callback.
+	 *
+	 * @param n - Legacy color level such as 50 or 500.
+	 *
+	 * @returns The numeric level and callback for its legacy custom property.
 	 */
 	function toLegacyColorEntry(n: (typeof legacyColorLevels)[number]): readonly [number, ReturnType<typeof applyOpacityValue>] {
 		return [n, applyOpacityValue(`--${name}${n}`)];
 	}
 	/**
- * Maps one numbered palette token to its Tailwind opacity callback.
- *
- * @param n - Numbered color level from 1 through 12.
- *
- * @returns The level and callback for its numbered custom property.
+	 * Maps one numbered palette token to its Tailwind opacity callback.
+	 *
+	 * @param n - Numbered color level from 1 through 12.
+	 *
+	 * @returns The level and callback for its numbered custom property.
 	 */
 	function toNumberedColorEntry(n: (typeof colorLevels)[number]): readonly [number, ReturnType<typeof applyOpacityValue>] {
 		return [n, applyOpacityValue(`--${name}-${n}`)];
