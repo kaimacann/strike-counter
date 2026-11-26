@@ -1,11 +1,7 @@
 {
 	"workspaces": {
 		".": {
-<<<<<<< HEAD:knip.json
-			"entry": ["src/pages/**/*.astro", "test/**/*.mjs"],
-=======
 			"entry": ["src/pages/**/*.astro", "tests/**/*.mjs", "scripts/quality-runner.mjs", "prettier.config.cjs"],
->>>>>>> origin/development:config/knip.json
 			"paths": {
 				"@components/*": ["src/components/*"],
 				"@lib/*": ["src/lib/*"],

@@ -3,13 +3,9 @@
  */
 declare module 'react-simple-maps' {
 	import type React from 'react';
-<<<<<<< HEAD
-	/** GeoJSON feature fields consumed by the island map and selection dialog. */
-=======
 	/**
 	 * GeoJSON feature fields consumed by the island map and selection dialog.
 	 */
->>>>>>> origin/development
 	export type MapGeography = {
 		rsmKey: string;
 		geometry?: { type?: string };
