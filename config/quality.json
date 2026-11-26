@@ -1,6 +1,10 @@
 {
+<<<<<<< HEAD
 	"$schema": "../node_modules/@terra-symposium/standards-quality/quality.schema.json",
 	"root": ".",
+=======
+	"$schema": "../node_modules/@terra-symposium/hygiene/quality.schema.json",
+>>>>>>> origin/development
 	"sourceRoots": ["."],
 	"extensions": [
 		".astro",
@@ -44,12 +48,25 @@
 		"prettier": "prettier",
 		"tsc": "tsc"
 	},
+<<<<<<< HEAD
 	"autofix": { "document": false },
+=======
+	"autofix": {
+		"document": false
+	},
+>>>>>>> origin/development
 	"documentation": {
 		"required": {
 			"types": true,
 			"functions": true,
+<<<<<<< HEAD
 			"exportedFunctions": true
+=======
+			"exportedFunctions": true,
+			"importSection": true,
+			"fileHeader": true,
+			"multilineTsdoc": true
+>>>>>>> origin/development
 		}
 	},
 	"repeatedClasses": {
@@ -86,7 +103,21 @@
 		"github": true
 	},
 	"security": {
+<<<<<<< HEAD
 		"clientRoots": ["src/components", "src/lib"]
 	},
 	"languageProfiles": ["c", "java", "python"]
+=======
+		"runtimeRoots": ["scripts/quality-runner.mjs"],
+		"clientRoots": ["src/components", "src/lib"]
+	},
+	"languageProfiles": ["c", "java", "python"],
+	"qualityCommands": [
+		{
+			"name": "Astro type check",
+			"command": "pnpm",
+			"args": ["exec", "astro", "check", "--config", "config/astro.config.mjs", "--tsconfig", "config/tsconfig.json"]
+		}
+	]
+>>>>>>> origin/development
 }

@@ -1,1 +1,10 @@
-export { default } from '../.prettierrc.mjs';
+/**
+ * config/.prettierrc.mjs
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
+import config from '../prettier.config.cjs';
+
+export default config;

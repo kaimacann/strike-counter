@@ -1,3 +1,10 @@
+/**
+ * src/components/ui/select.tsx
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import React from 'react';
 import * as Primitive from '@radix-ui/react-select';
 import { cn } from '@utils';
@@ -6,12 +13,22 @@ import type { ControlVariant, SurfaceVariant, UiSize } from './variants';
 
 export const Select = Primitive.Root;
 
+<<<<<<< HEAD
 /** Renders the trigger button and forwards remaining Radix trigger attributes.
+=======
+/**
+ * Renders the trigger button and forwards remaining Radix trigger attributes.
+ *
+>>>>>>> origin/development
  * @param className - Additional classes merged into the trigger.
  * @param children - Trigger content such as the selected value and icon.
  * @param variant - Visual control treatment.
  * @param size - Trigger height and spacing preset.
  * @param attributes - Remaining Radix trigger attributes.
+<<<<<<< HEAD
+=======
+ *
+>>>>>>> origin/development
  * @returns The styled select trigger.
  */
 export function SelectTrigger({
@@ -32,11 +49,21 @@ export function SelectTrigger({
 }
 export const SelectValue = Primitive.Value;
 
+<<<<<<< HEAD
 /** Renders the portalled options surface with the selected palette treatment.
+=======
+/**
+ * Renders the portalled options surface with the selected palette treatment.
+ *
+>>>>>>> origin/development
  * @param className - Additional classes merged into the options surface.
  * @param children - Option and separator elements.
  * @param variant - Surface color and treatment.
  * @param attributes - Remaining Radix content attributes.
+<<<<<<< HEAD
+=======
+ *
+>>>>>>> origin/development
  * @returns The portalled select options surface.
  */
 export function SelectContent({
@@ -55,10 +82,20 @@ export function SelectContent({
 		</Primitive.Portal>
 	);
 }
+<<<<<<< HEAD
 /** Renders one keyboard-navigable option in the select list.
  * @param className - Additional classes merged into the option.
  * @param children - Label displayed for the option.
  * @param attributes - Remaining Radix item attributes.
+=======
+/**
+ * Renders one keyboard-navigable option in the select list.
+ *
+ * @param className - Additional classes merged into the option.
+ * @param children - Label displayed for the option.
+ * @param attributes - Remaining Radix item attributes.
+ *
+>>>>>>> origin/development
  * @returns The styled select item.
  */
 export function SelectItem({ className, children, ...attributes }: React.ComponentProps<typeof Primitive.Item>): React.JSX.Element {
@@ -74,7 +111,14 @@ export function SelectItem({ className, children, ...attributes }: React.Compone
 		</Primitive.Item>
 	);
 }
+<<<<<<< HEAD
 /** Separates groups of options inside the select content.
+=======
+// hygiene-ignore single-use -- Exported separator remains available to select consumers.
+/**
+ * Separates groups of options inside the select content.
+ *
+>>>>>>> origin/development
  * @returns A horizontal Radix separator.
  */
 export function SelectSeparator(): React.JSX.Element {
