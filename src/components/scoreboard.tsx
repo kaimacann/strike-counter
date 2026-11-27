@@ -17,7 +17,6 @@ import { useEffect, useRef, useState } from 'react';
 import { ErrorBoundary } from '@components/ErrorBoundary';
 import Marquee from '@components/Marquee';
 import { Button } from '@ui/button';
-import { Input } from '@ui/input';
 import { MappedFormFields } from '@terra-symposium/styling/ui';
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from '@ui/select';
 import { CarbonIcon } from './carbon-icons';
