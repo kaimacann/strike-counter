@@ -18,6 +18,7 @@ import { ErrorBoundary } from '@components/ErrorBoundary';
 import Marquee from '@components/Marquee';
 import { Button } from '@ui/button';
 import { Input } from '@ui/input';
+import { MappedFormFields } from '@terra-symposium/styling/ui';
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from '@ui/select';
 import { CarbonIcon } from './carbon-icons';
 import { neonData } from '../lib/neon';
@@ -312,17 +313,23 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 							}}
 							className='mt-3 grid gap-2'
 						>
-							<label className='grid gap-1 text-xs text-secondary-2' htmlFor='strikee-email'>
-								Share with a strikee
-							</label>
-							<Input
-								id='strikee-email'
-								type='email'
-								required
-								placeholder='strikee@example.com'
-								value={strikeeEmail}
-								onChange={e => setStrikeeEmail(e.target.value)}
-								className='border-secondary-5 bg-secondary-11 text-secondary-1 placeholder:text-secondary-3'
+							<MappedFormFields
+								layout='compact'
+								labelClassName='text-xs text-secondary-2'
+								fields={[
+									{
+										type: 'input',
+										name: 'strikee-email',
+										id: 'strikee-email',
+										label: 'Share with a strikee',
+										inputType: 'email',
+										required: true,
+										placeholder: 'strikee@example.com',
+										value: strikeeEmail,
+										onValueChange: setStrikeeEmail,
+										controlClassName: 'border-secondary-5 bg-secondary-11 text-secondary-1 placeholder:text-secondary-3',
+									},
+								]}
 							/>
 							<Button type='submit' variant='primary-outline' className='border-secondary-5 px-3 text-secondary-1 hover:bg-secondary-11'>
 								Share scoreboard link
