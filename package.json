@@ -25,7 +25,7 @@
 		"@radix-ui/react-select": "^2.2.6",
 		"@radix-ui/react-slot": "^1.2.4",
 		"@terra-symposium/boundaries": "^0.2.3",
-		"@terra-symposium/styling": "^0.1.39",
+		"@terra-symposium/styling": "^0.2.0",
 		"astro": "^7.4.11",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
