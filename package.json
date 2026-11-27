@@ -24,8 +24,8 @@
 		"@astrojs/react": "^6.0.4",
 		"@radix-ui/react-select": "^2.2.6",
 		"@radix-ui/react-slot": "^1.2.4",
-		"@terra-symposium/boundaries": "^0.2.3",
-		"@terra-symposium/styling": "^0.2.0",
+		"@terra-symposium/boundaries": "latest",
+		"@terra-symposium/styling": "latest",
 		"astro": "^7.4.11",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
@@ -40,7 +40,7 @@
 		"@eslint/js": "^9",
 		"@headlessui/tailwindcss": "^0.2.2",
 		"@tailwindcss/typography": "^0.5.20",
-		"@terra-symposium/hygiene": "^2.5.9",
+		"@terra-symposium/hygiene": "latest",
 		"@types/react": "^19.2.18",
 		"@types/react-dom": "^19.2.18",
 		"autoprefixer": "^10.5.4",
@@ -58,7 +58,7 @@
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.72.2",
 		"vidstack": "^0.4.5",
-		"@terra-symposium/skills": "0.1.3"
+		"@terra-symposium/skills": "latest"
 	},
 	"pnpm": {
 		"overrides": {
