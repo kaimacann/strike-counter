@@ -17,7 +17,6 @@ const BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS = 'border-secondary-5 bg-primary-1';
 /*//////////////////////////////////////////////////
 CLASSES
 //////////////////////////////////////////////////*/
-const GRID_GAP_1_TEXT_SM_CLASS = 'grid gap-1 text-sm';
 
 /**
  * Shows sign-in or account creation before exposing the user's scoreboards.
@@ -117,7 +116,7 @@ export default function AccountGate(): React.JSX.Element {
 								}}
 							>
 								<MappedFormFields
-									className={GRID_GAP_1_TEXT_SM_CLASS}
+									className={'grid gap-1 text-sm'}
 									fields={[
 										...(signup
 											? [

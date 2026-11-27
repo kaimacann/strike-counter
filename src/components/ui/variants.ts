@@ -112,6 +112,7 @@ export const BUTTON_VARIANTS = cva(
 	},
 );
 
+// hygiene-ignore single-use -- Exported control class builder remains available to UI consumers.
 /**
  * Builds width, state, visual, and size classes for an input-like control.
  *
@@ -128,7 +129,7 @@ export function controlClasses(variant: ControlVariant = 'primary', size: UiSize
 	].join(' ');
 }
 
-// hygiene-ignore single-use -- Exported class builder is available to other UI consumers.
+// hygiene-ignore single-use -- Exported surface class builder remains available to UI consumers.
 /**
  * Builds the border and palette classes for a content surface.
  *
@@ -138,21 +139,6 @@ export function controlClasses(variant: ControlVariant = 'primary', size: UiSize
  */
 export function surfaceClasses(variant: SurfaceVariant = 'gray'): string {
 	return ['rounded-md border', SURFACE_CLASSES[variant]].join(' ');
-}
-
-// hygiene-ignore single-use -- Exported input accent map remains available to UI consumers.
-export const inputAccentClasses: Record<UiColor, string> = { primary: 'accent-cyan-700', secondary: 'accent-yellow-600', gray: 'accent-gray-600', destructive: 'accent-rose-700' };
-
-// hygiene-ignore single-use -- Exported variant parser is part of the UI variant API.
-/**
- * Reads the color family from an action, control, or surface key.
- *
- * @param variant - Full semantic variant key.
- *
- * @returns The primary color-family segment.
- */
-export function colorForVariant(variant: ActionVariant | ControlVariant | SurfaceVariant = 'primary'): UiColor {
-	return variant.split('-')[0] as UiColor;
 }
 
 /**
