@@ -5,13 +5,13 @@
 IMPORTS
 //////////////////////////////////////////////////*/
 
-import { useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { Toaster } from 'sonner';
 import { notifyError } from '../lib/error-notifications';
 import { getNeonSession, neonAuth, neonIsConfigured } from '../lib/neon';
 import Scoreboard from './scoreboard';
 import { Button } from './ui/button';
-import { Input } from './ui/input';
+import { MappedFormFields } from '@terra-symposium/styling/ui';
 const BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS = 'border-secondary-5 bg-primary-1';
 
 /*//////////////////////////////////////////////////
@@ -116,35 +116,52 @@ export default function AccountGate(): React.JSX.Element {
 									})();
 								}}
 							>
-								{signup && (
-									<label className={GRID_GAP_1_TEXT_SM_CLASS}>
-										Name
-										<Input required autoComplete='name' value={name} onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)} className={BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS} />
-									</label>
-								)}
-								<label className={GRID_GAP_1_TEXT_SM_CLASS}>
-									Email
-									<Input
-										required
-										type='email'
-										autoComplete='email'
-										value={email}
-										onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-										className={BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS}
-									/>
-								</label>
-								<label className={GRID_GAP_1_TEXT_SM_CLASS}>
-									Password
-									<Input
-										required
-										type='password'
-										autoComplete={signup ? 'new-password' : 'current-password'}
-										minLength={8}
-										value={password}
-										onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
-										className={BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS}
-									/>
-								</label>
+								<MappedFormFields
+									className={GRID_GAP_1_TEXT_SM_CLASS}
+									fields={[
+										...(signup
+											? [
+													{
+														type: 'input' as const,
+														name: 'name',
+														label: 'Name',
+														inputType: 'text' as const,
+														autoComplete: 'name',
+														required: true,
+														disabled: busy,
+														value: name,
+														onValueChange: setName,
+														controlClassName: BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS,
+													},
+												]
+											: []),
+										{
+											type: 'input',
+											name: 'email',
+											label: 'Email',
+											inputType: 'email',
+											autoComplete: 'email',
+											required: true,
+											disabled: busy,
+											value: email,
+											onValueChange: setEmail,
+											controlClassName: BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS,
+										},
+										{
+											type: 'input',
+											name: 'password',
+											label: 'Password',
+											inputType: 'password',
+											autoComplete: signup ? 'new-password' : 'current-password',
+											minLength: 8,
+											required: true,
+											disabled: busy,
+											value: password,
+											onValueChange: setPassword,
+											controlClassName: BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS,
+										},
+									]}
+								/>
 								<Button variant='secondary' size='lg' disabled={busy}>
 									{busy ? 'Please wait…' : signup ? 'Create account' : 'Sign in'}
 								</Button>
