@@ -1,1 +1,4 @@
-export type PitcherData = { id: string; name: string; strikes: number };
+/**
+ * src/lib/types.ts
+ */
+export type { PitcherData } from './pitchers';

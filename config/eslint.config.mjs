@@ -1,3 +1,10 @@
+/**
+ * config/eslint.config.mjs
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import js from '@eslint/js';
 import astro from 'eslint-plugin-astro';
 import unusedImports from 'eslint-plugin-unused-imports';
@@ -20,4 +27,5 @@ export default [
 			'unused-imports/no-unused-vars': ['error', { vars: 'local', varsIgnorePattern: '^_', args: 'all', argsIgnorePattern: '^_', caughtErrors: 'all', caughtErrorsIgnorePattern: '^_' }],
 		},
 	},
+	{ files: ['**/*.astro'], languageOptions: { parserOptions: { parser: ts.parser, extraFileExtensions: ['.astro'] } } },
 ];

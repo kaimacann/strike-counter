@@ -1,10 +1,15 @@
+/**
+ * src/lib/neon.ts
+ */
 /*//////////////////////////////////////////////////
 REGEX
 //////////////////////////////////////////////////*/
 const U_REGEX = /\/+$/u;
 const SHARED_REGEX = /^\/+/;
 
-/** Neon Auth session shape returned by the browser session endpoint. */
+/**
+ * Neon Auth session shape returned by the browser session endpoint.
+ */
 type AuthSession = { user: { id: string; name?: string; email: string } };
 
 const authUrl = import.meta.env.PUBLIC_NEON_AUTH_URL?.replace(U_REGEX, '');
@@ -12,9 +17,12 @@ const dataApiUrl = import.meta.env.PUBLIC_NEON_DATA_API_URL?.replace(U_REGEX, ''
 
 export const neonIsConfigured = Boolean(authUrl && dataApiUrl);
 
-/** Sends a same-origin-credentialed request to the configured Neon Auth API.
+/**
+ * Sends a same-origin-credentialed request to the configured Neon Auth API.
+ *
  * @param path Endpoint path relative to the configured auth service.
  * @param body Optional JSON request payload; supplying it selects the POST method.
+ *
  * @returns The response body parsed as the requested result type.
  */
 export async function neonAuth<T>(path: string, body?: Record<string, string>): Promise<T> {
@@ -25,13 +33,19 @@ export async function neonAuth<T>(path: string, body?: Record<string, string>): 
 		headers: body ? { 'Content-Type': 'application/json' } : undefined,
 		body: body ? JSON.stringify(body) : undefined,
 	});
-	const data = (await res.json().catch(() => ({}))) as T & { message?: string; error?: string };
+	let data: T & { message?: string; error?: string };
+	try {
+		data = (await res.json()) as T & { message?: string; error?: string };
+	} catch {
+		data = {} as T & { message?: string; error?: string };
+	}
 	if (!res.ok) throw new Error(data.message ?? data.error ?? 'Account request failed.');
 	return data;
 }
 
 /**
  * Returns the signed-in Neon user, or null when no session is available.
+ *
  * @returns The authenticated session or null when signed out.
  */
 export async function getNeonSession(): Promise<AuthSession | null> {
@@ -40,23 +54,29 @@ export async function getNeonSession(): Promise<AuthSession | null> {
 	return session?.user?.id && session.user.email ? session : null;
 }
 
-/** Sends an authenticated request to the configured Neon Data API.
+/**
+ * Sends an authenticated request to the configured Neon Data API.
+ *
  * @param path Resource path relative to the configured data API.
  * @param init Optional fetch settings such as the method, headers, and request body.
+ *
  * @returns The response body parsed as the requested result type.
  */
 export async function neonData<T>(path: string, init: RequestInit = {}): Promise<T> {
 	if (!dataApiUrl) throw new Error('The scoreboard database is not configured for this site.');
 	const sessionToken = await neonAuth<{ token?: string; accessToken?: string }>('token');
-	if (!sessionToken.token && !sessionToken.accessToken) {
-		throw new Error('The account session could not access the scoreboard database.');
-	}
+	if (!sessionToken.token && !sessionToken.accessToken) throw new Error('The account session could not access the scoreboard database.');
 	const headers = new Headers(init.headers);
 	headers.set('Authorization', `Bearer ${sessionToken.token ?? sessionToken.accessToken}`);
 	headers.set('Accept', 'application/json');
 	if (init.body) headers.set('Content-Type', 'application/json');
 	const res = await fetch(`${dataApiUrl}/${path.replace(SHARED_REGEX, '')}`, { ...init, headers });
-	const data = (await res.json().catch(() => null)) as T | { message?: string; details?: string } | null;
+	let data: T | { message?: string; details?: string } | null;
+	try {
+		data = (await res.json()) as T | { message?: string; details?: string };
+	} catch {
+		data = null;
+	}
 	if (!res.ok) {
 		const failure = data && typeof data === 'object' && 'message' in data ? data.message : null;
 		throw new Error(typeof failure === 'string' ? failure : 'The scoreboard database request failed.');

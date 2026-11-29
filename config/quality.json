@@ -1,0 +1,104 @@
+{
+	"$schema": "../node_modules/@terra-symposium/hygiene/quality.schema.json",
+	"sourceRoots": ["."],
+	"extensions": [
+		".astro",
+		".c",
+		".cjs",
+		".cpp",
+		".cts",
+		".css",
+		".h",
+		".html",
+		".java",
+		".js",
+		".jsx",
+		".json",
+		".jsonc",
+		".md",
+		".mdx",
+		".mjs",
+		".mts",
+		".py",
+		".pyi",
+		".rs",
+		".sh",
+		".sql",
+		".toml",
+		".ts",
+		".tsx",
+		".yaml",
+		".yml"
+	],
+	"aliases": {
+		"@components/": "src/components/",
+		"@lib/": "src/lib/",
+		"@ui/": "src/components/ui/",
+		"@utils": "src/lib/utils"
+	},
+	"tsconfig": "config/tsconfig.json",
+	"tools": {
+		"eslint": "node_modules/.bin/eslint",
+		"knip": "node_modules/.bin/knip",
+		"prettier": "prettier",
+		"tsc": "tsc"
+	},
+	"autofix": {
+		"document": false
+	},
+	"documentation": {
+		"required": {
+			"types": true,
+			"functions": true,
+			"exportedFunctions": true,
+			"importSection": true,
+			"fileHeader": true,
+			"multilineTsdoc": true
+		}
+	},
+	"repeatedClasses": {
+		"minimumCount": 3
+	},
+	"regexDedup": {
+		"minimumCount": 2
+	},
+	"enabledChecks": {
+		"error-boundaries": true,
+		"document": true,
+		"format": true,
+		"import": true,
+		"name": true,
+		"forward": true,
+		"accessibility": true,
+		"display-name": true,
+		"performance-patterns": true,
+		"documented-commands": true,
+		"lint": true,
+		"knip": true,
+		"dead-code": true,
+		"type": true,
+		"recommend": true,
+		"command": true,
+		"diff": true,
+		"alias": true,
+		"security": true,
+		"repeated-classes": true,
+		"tailwind-canonical": true,
+		"regex-dedup": true,
+		"ui-patterns": true,
+		"ui-recommendations": true,
+		"github": true
+	},
+	"security": {
+		"runtimeRoots": ["scripts/quality-runner.mjs"],
+		"clientRoots": ["src/components", "src/lib"]
+	},
+	"languageProfiles": ["c", "java", "python"],
+	"qualityCommands": [
+		{
+			"name": "Astro type check",
+			"command": "pnpm",
+			"args": ["exec", "astro", "check", "--config", "config/astro.config.mjs", "--tsconfig", "config/tsconfig.json"]
+		}
+	]
+}
