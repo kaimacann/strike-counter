@@ -8,8 +8,8 @@
 		"node": ">=22.19.0"
 	},
 	"scripts": {
-		"quality": "node \"$(git rev-parse --show-toplevel)/scripts/quality-runner.mjs\" quality",
-		"quality:all": "node \"$(git rev-parse --show-toplevel)/scripts/quality-runner.mjs\" quality --all",
+		"hygiene": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality",
+		"hygiene:all": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality --all",
 		"dev": "cd .. && mkdir -p dist/cache/astro-types && astro dev --config config/astro.config.mjs",
 		"build": "cd .. && mkdir -p dist/cache/astro-types && astro build --config config/astro.config.mjs",
 		"check": "cd .. && astro check --config config/astro.config.mjs --tsconfig config/tsconfig.json",

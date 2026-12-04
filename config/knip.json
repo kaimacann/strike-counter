@@ -1,7 +1,7 @@
 {
 	"workspaces": {
 		".": {
-			"entry": ["src/pages/**/*.astro", "tests/**/*.mjs", "scripts/quality-runner.mjs", "prettier.config.cjs"],
+			"entry": ["src/pages/**/*.astro", "tests/**/*.mjs", "scripts/hygiene-runner.mjs", "prettier.config.cjs"],
 			"paths": {
 				"@components/*": ["src/components/*"],
 				"@lib/*": ["src/lib/*"],
