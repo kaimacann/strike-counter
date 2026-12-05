@@ -21,11 +21,9 @@ The public endpoint URLs are client settings, not secrets. Neon Auth provides sh
 ```sh
 cp config/.env.example .env
 pnpm install --frozen-lockfile
-pnpm run dev
 ```
 
-4. Open the URL printed by Astro, normally `http://localhost:4321`.
-5. Add the local and deployed site origins to Neon Auth’s trusted domains.
+4. Add the local and deployed site origins to Neon Auth’s trusted domains.
 
 Without the endpoint URLs, the local page shows a setup message. Authentication and persistent accounts need Neon Auth and the Data API.
 
@@ -33,6 +31,15 @@ Without the endpoint URLs, the local page shows a setup message. Authentication 
 The live [Strike Counter demo](https://kaimacann.netlify.app/bridgette/) is hosted by Kai's Portfolio. It uses the minimal root package/workspace adapters to run the canonical package manifest in `config/`, then publishes `dist/site/`, as configured in [`netlify.toml`](netlify.toml). Build caches and Astro-generated types live under `dist/cache/`. Set the two public endpoint variables in Netlify’s build environment after Neon is provisioned. The static site does not need a shared editor secret or serverless function.
 
 ## Development
+
+### Local servers
+
+After setting the public Neon endpoint URLs, start Astro and open the app in your browser on port `4030`:
+
+```sh
+pnpm run dev
+```
+
 ### Checks
 | Command | Checks |
 | --- | --- |
