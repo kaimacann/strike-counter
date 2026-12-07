@@ -1,20 +1,27 @@
 /**
  * src/components/ui/variants.ts
  */
+
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
 import { cva } from 'class-variance-authority';
 
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * Semantic color families supported by scoreboard controls.
  */
 export type UiColor = 'primary' | 'secondary' | 'gray' | 'destructive';
+
 /**
  * Treatments available within an action or surface family.
  */
 export type UiType = 'default' | 'outline' | 'ghost' | 'tonal' | 'saturated' | 'underline';
+
 /**
  * Supported control dimensions from compact to prominent.
  */
@@ -24,14 +31,29 @@ export type UiSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
  * Valid style keys for buttons and links.
  */
 export type ActionVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'saturated'>}`;
+
 /**
  * Valid style keys for inputs and other interactive controls.
  */
 export type ControlVariant = UiColor | `${UiColor}-${Extract<UiType, 'outline' | 'ghost' | 'tonal'>}`;
+
 /**
  * Valid style keys for non-interactive content surfaces.
  */
 export type SurfaceVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'underline'>}`;
+
+/**
+ * Legacy button variant names accepted at compatibility boundaries.
+ */
+export type LegacyButtonVariant = 'account' | 'outline' | 'tonal-secondary' | 'underline';
+
+/**
+ * Legacy size names accepted at compatibility boundaries.
+ */
+export type LegacyButtonSize = 'default' | 'icon' | 'link';
+
+
+
 
 export const ACTION_CLASSES = {
 	primary: 'border-transparent bg-cyan-700 text-white hover:bg-cyan-800',
@@ -141,14 +163,6 @@ export function surfaceClasses(variant: SurfaceVariant = 'gray'): string {
 	return ['rounded-md border', SURFACE_CLASSES[variant]].join(' ');
 }
 
-/**
- * Legacy button variant names accepted at compatibility boundaries.
- */
-export type LegacyButtonVariant = 'account' | 'outline' | 'tonal-secondary' | 'underline';
-/**
- * Legacy size names accepted at compatibility boundaries.
- */
-export type LegacyButtonSize = 'default' | 'icon' | 'link';
 
 // hygiene-ignore single-use -- Exported compatibility mapper preserves the button API.
 /**

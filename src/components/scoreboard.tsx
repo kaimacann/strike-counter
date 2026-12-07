@@ -32,11 +32,9 @@ import { persistShareAndCopyLink } from '../lib/scoreboard-share';
 import type { PitcherData } from '@lib/types';
 
 /*//////////////////////////////////////////////////
-DATA
+TYPES
 //////////////////////////////////////////////////*/
 
-const ACTION_ADD = '__add_pitcher__';
-const ACTION_DELETE = '__delete_pitcher__';
 /**
  * Neon Data API projection for an account-owned or shared scoreboard.
  */
@@ -46,6 +44,14 @@ type DashboardRec = {
 	title: string;
 	pitchers: PitcherData[];
 };
+
+
+/*//////////////////////////////////////////////////
+DATA
+//////////////////////////////////////////////////*/
+
+const ACTION_ADD = '__add_pitcher__';
+const ACTION_DELETE = '__delete_pitcher__';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
@@ -148,6 +154,7 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 			</SelectItem>,
 		);
 	}
+
 	// EFFECTS
 	useEffect(() => {
 		void (async (): Promise<void> => {

@@ -1,6 +1,11 @@
 /**
  * src/lib/pitchers.ts
  */
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * Data fields required to identify a pitcher and display its strike count.
  */

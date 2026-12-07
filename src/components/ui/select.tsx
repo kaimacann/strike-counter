@@ -1,6 +1,7 @@
 /**
  * src/components/ui/select.tsx
  */
+
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
@@ -12,6 +13,10 @@ import { controlClasses, surfaceClasses } from './variants';
 import type { ControlVariant, SurfaceVariant, UiSize } from './variants';
 
 export const Select = Primitive.Root;
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /**
  * Renders the trigger button and forwards remaining Radix trigger attributes.

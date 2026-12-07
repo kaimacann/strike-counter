@@ -1,16 +1,23 @@
 /**
  * src/lib/neon.ts
  */
+
 /*//////////////////////////////////////////////////
-REGEX
+TYPES
 //////////////////////////////////////////////////*/
-const U_REGEX = /\/+$/u;
-const SHARED_REGEX = /^\/+/;
 
 /**
  * Neon Auth session shape returned by the browser session endpoint.
  */
 type AuthSession = { user: { id: string; name?: string; email: string } };
+
+/*//////////////////////////////////////////////////
+REGEX
+//////////////////////////////////////////////////*/
+
+const U_REGEX = /\/+$/u;
+const SHARED_REGEX = /^\/+/;
+
 
 const authUrl = import.meta.env.PUBLIC_NEON_AUTH_URL?.replace(U_REGEX, '');
 const dataApiUrl = import.meta.env.PUBLIC_NEON_DATA_API_URL?.replace(U_REGEX, '');

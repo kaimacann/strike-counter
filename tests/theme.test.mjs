@@ -1,6 +1,7 @@
 /**
  * tests/theme.test.mjs
  */
+
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
@@ -8,9 +9,11 @@ IMPORTS
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+
 /*//////////////////////////////////////////////////
 REGEX
 //////////////////////////////////////////////////*/
+
 const BG_PRIMARY_1_REGEX = /bg-primary-1/;
 const BG_PRIMARY_1_PR_6_REGEX = /bg-primary-1 pr-6/;
 
@@ -77,6 +80,7 @@ function contrast(a, b) {
 }
 
 // Confirms every primary and secondary light-scale token is defined.
+
 /*//////////////////////////////////////////////////
 TESTS
 //////////////////////////////////////////////////*/
