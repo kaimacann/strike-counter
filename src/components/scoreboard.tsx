@@ -48,7 +48,7 @@ type DashboardRec = {
 };
 
 /*//////////////////////////////////////////////////
-COMPONENT
+COMPONENTS
 //////////////////////////////////////////////////*/
 
 // hygiene-ignore single-use -- Hooks must stay in a child component for ErrorBoundary to catch render failures.
