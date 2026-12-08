@@ -200,7 +200,7 @@ export function normalizeActionVariant(variant: ActionVariant | LegacyButtonVari
  *
  * @returns A valid current UI size.
  */
-export function normalizeActionSize(size: UiSize | LegacyButtonSize = 'md'): UiSize {
+export function normActionSize(size: UiSize | LegacyButtonSize = 'md'): UiSize {
 	if (size === 'default') return 'md';
 	if (size === 'icon') return 'sm';
 	if (size === 'link') return 'xs';

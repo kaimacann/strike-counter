@@ -9,7 +9,7 @@ IMPORTS
 
 // API
 import { cn } from '@utils';
-import { normalizeActionSize, normalizeActionVariant } from './variants';
+import { normActionSize, normalizeActionVariant } from './variants';
 
 // COMPONENTS
 import React from 'react';
@@ -20,6 +20,10 @@ import { ACTION_CLASSES, BUTTON_VARIANTS } from './variants';
 
 // TYPES
 import type { ActionVariant, LegacyButtonSize, LegacyButtonVariant, UiSize } from './variants';
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /**
  * Builds the button element while forwarding its DOM ref and native attributes.
@@ -49,7 +53,7 @@ export const Button = React.forwardRef(function (
 ): React.ReactElement {
 	// hygiene-ignore single-use -- JSX requires a capitalized binding for the selected component.
 	const Component = asChild ? Slot : 'button';
-	const normVariant = normalizeActionVariant(variant);
+	const normVar = normalizeActionVariant(variant);
 	return (
 		<Component
 			ref={ref}
@@ -57,12 +61,12 @@ export const Button = React.forwardRef(function (
 				size === 'link'
 					? cn(
 							'inline-flex items-center justify-center gap-2 rounded-md border-0 bg-transparent p-0 font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50',
-							ACTION_CLASSES[normVariant],
+							ACTION_CLASSES[normVar],
 						)
 					: cn(
 							BUTTON_VARIANTS({
-								variant: normVariant,
-								size: normalizeActionSize(size),
+								variant: normVar,
+								size: normActionSize(size),
 							}),
 							size === 'icon' && 'size-10 p-0',
 						),

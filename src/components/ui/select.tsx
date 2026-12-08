@@ -18,6 +18,10 @@ import * as Primitive from '@radix-ui/react-select';
 // TYPES
 import type { ControlVariant, SurfaceVariant, UiSize } from './variants';
 
+/*//////////////////////////////////////////////////
+CONFIG
+//////////////////////////////////////////////////*/
+
 export const Select = Primitive.Root;
 
 /*//////////////////////////////////////////////////
@@ -25,13 +29,13 @@ COMPONENTS
 //////////////////////////////////////////////////*/
 
 /**
- * Renders the trigger button and forwards remaining Radix trigger attributes.
+ * Renders the trigger button and forwards remaining Radix trigger attrs.
  *
  * @param className - Additional classes merged into the trigger.
  * @param children - Trigger content such as the selected value and icon.
  * @param variant - Visual control treatment.
  * @param size - Trigger height and spacing preset.
- * @param attrs - Remaining Radix trigger attributes.
+ * @param attrs - Remaining Radix trigger attrs.
  *
  * @returns The styled select trigger.
  */
@@ -59,7 +63,7 @@ export const SelectValue = Primitive.Value;
  * @param className - Additional classes merged into the options surface.
  * @param children - Option and separator elements.
  * @param variant - Surface color and treatment.
- * @param attrs - Remaining Radix content attributes.
+ * @param attrs - Remaining Radix content attrs.
  *
  * @returns The portalled select options surface.
  */
@@ -84,7 +88,7 @@ export function SelectContent({
  *
  * @param className - Additional classes merged into the option.
  * @param children - Label displayed for the option.
- * @param attrs - Remaining Radix item attributes.
+ * @param attrs - Remaining Radix item attrs.
  *
  * @returns The styled select item.
  */

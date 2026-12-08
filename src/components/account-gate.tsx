@@ -20,6 +20,11 @@ import { MappedFormFields } from '@terra-symposium/styling/ui';
 
 // TYPES
 import type { SubmitEvent } from 'react';
+
+/*//////////////////////////////////////////////////
+CONFIG
+//////////////////////////////////////////////////*/
+
 const BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS = 'border-secondary-5 bg-primary-1';
 
 /*//////////////////////////////////////////////////
@@ -32,13 +37,7 @@ COMPONENTS
  * @returns The account loading, authentication, or scoreboard view for the current session.
  */
 export default function AccountGate(): React.JSX.Element {
-	const [session, setSession] = useState<{
-		user: {
-			id: string;
-			name?: string;
-			email: string;
-		};
-	} | null>(null);
+	const [session, setSession] = useState<{ user: { id: string; name?: string; email: string } } | null>(null);
 	const [checking, setChecking] = useState(true);
 	const [signup, setSignup] = useState(false);
 	const [email, setEmail] = useState('');
@@ -70,14 +69,7 @@ export default function AccountGate(): React.JSX.Element {
 
 	return (
 		<>
-			<Toaster
-				position='top-right'
-				richColors
-				toastOptions={{
-					duration: 8000,
-					classNames: { error: 'toast-error-saturated' },
-				}}
-			/>
+			<Toaster position='top-right' richColors toastOptions={{ duration: 8000, classNames: { error: 'toast-error-saturated' } }} />
 			{checking && <div className='grid min-h-screen place-items-center bg-primary-1 text-primary-12'>Loading account…</div>}
 			{!checking && session && (
 				<Scoreboard
@@ -96,7 +88,7 @@ export default function AccountGate(): React.JSX.Element {
 				<main className='grid min-h-screen place-items-center bg-primary-1 p-6 text-primary-12'>
 					<section className='w-full max-w-md rounded-lg border border-secondary-5 bg-primary-2 p-8 shadow-sm'>
 						<h1 className='mb-2 text-3xl' style={{ fontFamily: '"Playball", cursive' }}>
-							Bridgette&apos;s Strikes
+							Strike Counter
 						</h1>
 						<p className='mb-6 text-sm'>Sign in to keep your scoreboard with your account and share it with a strikee.</p>
 						{!neonIsConfigured ? (
@@ -172,7 +164,7 @@ export default function AccountGate(): React.JSX.Element {
 								<Button variant='secondary' size='lg' disabled={busy}>
 									{busy ? 'Please wait…' : signup ? 'Create account' : 'Sign in'}
 								</Button>
-								<Button type='button' variant='primary-underline' size='link' onClick={() => setSignup(!signup)}>
+								<Button variant='primary-underline' size='link' onClick={() => setSignup(!signup)}>
 									{signup ? 'Already have an account? Sign in' : 'Create an account'}
 								</Button>
 							</form>

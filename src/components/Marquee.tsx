@@ -51,6 +51,7 @@ export default function Marquee({
 	const sampleRef = useRef<HTMLSpanElement>(null);
 	const [copies, setCopies] = useState(2);
 
+	// INIT
 	// Keep enough repeated content to cover the measured viewport.
 	useEffect((): (() => void) => {
 		/**
@@ -60,11 +61,9 @@ export default function Marquee({
 			const viewportWidth = viewportRef.current?.clientWidth ?? 0;
 			const itemWidth = sampleRef.current?.getBoundingClientRect().width ?? 0;
 			if (viewportWidth === 0 || itemWidth === 0) return;
-
 			// Fill the visible viewport before duplicating the group for a seamless loop.
 			setCopies(Math.max(2, Math.ceil(viewportWidth / itemWidth) + 1));
 		}
-
 		measure();
 		const observer = new ResizeObserver(measure);
 		if (viewportRef.current) observer.observe(viewportRef.current);

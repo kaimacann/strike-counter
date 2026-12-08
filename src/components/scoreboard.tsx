@@ -212,7 +212,6 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 					<p className='-mt-2 pl-2 text-xl'>Est. 2026</p>
 					<p className='mt-2 pl-2 text-sm text-secondary-2'>{account.email}</p>
 					<Button
-						type='button'
 						variant='primary-underline'
 						size='link'
 						className='mt-1 pl-2 text-left text-xs text-secondary-2'

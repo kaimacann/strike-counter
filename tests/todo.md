@@ -144,7 +144,7 @@ This checklist inventories repository-owned functions, documents, and configurat
 - [ ] `surfaceClasses` (line 106): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 - [ ] `colorForVariant` (line 116): Test expected input/output, empty and boundary cases, and a relevant failure path. No direct test file is linked yet.
 - [ ] `normalizeActionVariant` (line 129): Test valid, malformed, empty, and boundary input; assert exact output or error. No direct test file is linked yet.
-- [ ] `normalizeActionSize` (line 141): Test valid, malformed, empty, and boundary input; assert exact output or error. No direct test file is linked yet.
+- [ ] `normActionSize` (line 141): Test valid, malformed, empty, and boundary input; assert exact output or error. No direct test file is linked yet.
 
 ### `src/env.d.ts`
 
