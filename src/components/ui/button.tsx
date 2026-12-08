@@ -1,15 +1,24 @@
 /**
  * src/components/ui/button.tsx
+ * Provides styled button variants for the application interface.
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
+// API
+import { cn } from '@utils';
+import { normalizeActionSize, normalizeActionVariant } from './variants';
+
+// COMPONENTS
 import React from 'react';
 import { Slot } from '@radix-ui/react-slot';
-import { cn } from '@utils';
-import { ACTION_CLASSES, BUTTON_VARIANTS, normalizeActionSize, normalizeActionVariant } from './variants';
+
+// DATA
+import { ACTION_CLASSES, BUTTON_VARIANTS } from './variants';
+
+// TYPES
 import type { ActionVariant, LegacyButtonSize, LegacyButtonVariant, UiSize } from './variants';
 
 /**
@@ -30,7 +39,7 @@ export const Button = React.forwardRef(function (
 		variant,
 		size,
 		asChild,
-		...attributes
+		...attrs
 	}: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> & {
 		variant?: ActionVariant | LegacyButtonVariant;
 		size?: UiSize | LegacyButtonSize;
@@ -40,7 +49,7 @@ export const Button = React.forwardRef(function (
 ): React.ReactElement {
 	// hygiene-ignore single-use -- JSX requires a capitalized binding for the selected component.
 	const Component = asChild ? Slot : 'button';
-	const normalizedVariant = normalizeActionVariant(variant);
+	const normVariant = normalizeActionVariant(variant);
 	return (
 		<Component
 			ref={ref}
@@ -48,18 +57,18 @@ export const Button = React.forwardRef(function (
 				size === 'link'
 					? cn(
 							'inline-flex items-center justify-center gap-2 rounded-md border-0 bg-transparent p-0 font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50',
-							ACTION_CLASSES[normalizedVariant],
+							ACTION_CLASSES[normVariant],
 						)
 					: cn(
 							BUTTON_VARIANTS({
-								variant: normalizedVariant,
+								variant: normVariant,
 								size: normalizeActionSize(size),
 							}),
 							size === 'icon' && 'size-10 p-0',
 						),
 				className,
 			)}
-			{...attributes}
+			{...attrs}
 		/>
 	);
 });

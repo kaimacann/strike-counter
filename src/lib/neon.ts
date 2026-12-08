@@ -1,5 +1,6 @@
 /**
  * src/lib/neon.ts
+ * Provides typed access to Neon authentication and database APIs.
  */
 
 /*//////////////////////////////////////////////////
@@ -17,7 +18,6 @@ REGEX
 
 const U_REGEX = /\/+$/u;
 const SHARED_REGEX = /^\/+/;
-
 
 const authUrl = import.meta.env.PUBLIC_NEON_AUTH_URL?.replace(U_REGEX, '');
 const dataApiUrl = import.meta.env.PUBLIC_NEON_DATA_API_URL?.replace(U_REGEX, '');
@@ -77,7 +77,10 @@ export async function neonData<T>(path: string, init: RequestInit = {}): Promise
 	headers.set('Authorization', `Bearer ${sessionToken.token ?? sessionToken.accessToken}`);
 	headers.set('Accept', 'application/json');
 	if (init.body) headers.set('Content-Type', 'application/json');
-	const res = await fetch(`${dataApiUrl}/${path.replace(SHARED_REGEX, '')}`, { ...init, headers });
+	const res = await fetch(`${dataApiUrl}/${path.replace(SHARED_REGEX, '')}`, {
+		...init,
+		headers,
+	});
 	let data: T | { message?: string; details?: string } | null;
 	try {
 		data = (await res.json()) as T | { message?: string; details?: string };

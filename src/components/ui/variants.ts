@@ -1,11 +1,13 @@
 /**
  * src/components/ui/variants.ts
+ * Defines shared class variants for application controls and surfaces.
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
+// API
 import { cva } from 'class-variance-authority';
 
 /*//////////////////////////////////////////////////
@@ -51,9 +53,6 @@ export type LegacyButtonVariant = 'account' | 'outline' | 'tonal-secondary' | 'u
  * Legacy size names accepted at compatibility boundaries.
  */
 export type LegacyButtonSize = 'default' | 'icon' | 'link';
-
-
-
 
 export const ACTION_CLASSES = {
 	primary: 'border-transparent bg-cyan-700 text-white hover:bg-cyan-800',
@@ -128,7 +127,13 @@ export const BUTTON_VARIANTS = cva(
 	{
 		variants: {
 			variant: ACTION_CLASSES,
-			size: { xs: 'h-7 gap-1 px-2 text-xs', sm: 'h-9 px-3 text-sm', md: 'h-10 px-4 py-2 text-sm', lg: 'h-11 px-5 py-2.5 text-sm', xl: 'h-12 px-6 py-3 text-base' } satisfies Record<UiSize, string>,
+			size: {
+				xs: 'h-7 gap-1 px-2 text-xs',
+				sm: 'h-9 px-3 text-sm',
+				md: 'h-10 px-4 py-2 text-sm',
+				lg: 'h-11 px-5 py-2.5 text-sm',
+				xl: 'h-12 px-6 py-3 text-base',
+			} satisfies Record<UiSize, string>,
 		},
 		defaultVariants: { variant: 'primary', size: 'md' },
 	},
@@ -147,7 +152,15 @@ export function controlClasses(variant: ControlVariant = 'primary', size: UiSize
 	return [
 		'w-full rounded-md border outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60',
 		CONTROL_CLASSES[variant],
-		({ xs: 'h-7 px-2 text-xs', sm: 'h-9 px-3 text-sm', md: 'h-10 px-3 text-sm', lg: 'h-11 px-4 text-base', xl: 'h-12 px-4 text-base' } satisfies Record<UiSize, string>)[size],
+		(
+			{
+				xs: 'h-7 px-2 text-xs',
+				sm: 'h-9 px-3 text-sm',
+				md: 'h-10 px-3 text-sm',
+				lg: 'h-11 px-4 text-base',
+				xl: 'h-12 px-4 text-base',
+			} satisfies Record<UiSize, string>
+		)[size],
 	].join(' ');
 }
 
@@ -162,7 +175,6 @@ export function controlClasses(variant: ControlVariant = 'primary', size: UiSize
 export function surfaceClasses(variant: SurfaceVariant = 'gray'): string {
 	return ['rounded-md border', SURFACE_CLASSES[variant]].join(' ');
 }
-
 
 // hygiene-ignore single-use -- Exported compatibility mapper preserves the button API.
 /**

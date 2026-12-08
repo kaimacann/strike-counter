@@ -1,5 +1,6 @@
 /**
  * src/lib/scoreboard-share.ts
+ * Provides scoreboard invitation persistence and sharing helpers.
  */
 // hygiene-ignore single-use -- Exported invitation helper is also exercised through the public test contract.
 /**

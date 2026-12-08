@@ -1,11 +1,13 @@
 /**
  * src/lib/error-notifications.ts
+ * Provides user-facing error notifications for application operations.
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
+// API
 import { toast } from 'sonner';
 
 /**

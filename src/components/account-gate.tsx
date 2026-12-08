@@ -1,18 +1,25 @@
 /**
  * src/components/account-gate.tsx
+ * Renders account sign-in and registration controls for the scoreboard.
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
-import { useEffect, useState, type SubmitEvent } from 'react';
-import { Toaster } from 'sonner';
+// API
+import { useEffect, useState } from 'react';
 import { notifyError } from '../lib/error-notifications';
 import { getNeonSession, neonAuth, neonIsConfigured } from '../lib/neon';
+
+// COMPONENTS
+import { Toaster } from 'sonner';
 import Scoreboard from './scoreboard';
 import { Button } from './ui/button';
 import { MappedFormFields } from '@terra-symposium/styling/ui';
+
+// TYPES
+import type { SubmitEvent } from 'react';
 const BORDER_SECONDARY_5_BG_PRIMARY_1_CLASS = 'border-secondary-5 bg-primary-1';
 
 /*//////////////////////////////////////////////////
@@ -43,9 +50,9 @@ export default function AccountGate(): React.JSX.Element {
 	useEffect((): (() => void) => {
 		let mounted = true;
 		void getNeonSession()
-			.then((current: Awaited<ReturnType<typeof getNeonSession>>) => {
+			.then((curr: Awaited<ReturnType<typeof getNeonSession>>) => {
 				if (mounted) {
-					setSession(current);
+					setSession(curr);
 					setChecking(false);
 				}
 			})

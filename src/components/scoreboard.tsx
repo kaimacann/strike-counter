@@ -12,21 +12,21 @@ IMPORTS
 // API
 import { cn } from '@utils';
 import { useEffect, useRef, useState } from 'react';
+import { neonData } from '../lib/neon';
+import { notifyError } from '../lib/error-notifications';
+import { clampStrikeCount as clamp, coercePitchers as coerce } from '../lib/pitchers';
+import { persistShareAndCopyLink } from '../lib/scoreboard-share';
 
 // COMPONENTS
 import { ErrorBoundary } from '@components/ErrorBoundary';
 import Marquee from '@components/Marquee';
 import { Button } from '@ui/button';
-import { MappedFormFields } from '@terra-symposium/styling/ui';
+import { Label, MappedFormFields } from '@terra-symposium/styling/ui';
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from '@ui/select';
 import { CarbonIcon } from './carbon-icons';
-import { neonData } from '../lib/neon';
-import { notifyError } from '../lib/error-notifications';
 
 // DATA
 import { IMG_DARKEN } from '@components/tile';
-import { clampStrikeCount as clamp, coercePitchers as coerce } from '../lib/pitchers';
-import { persistShareAndCopyLink } from '../lib/scoreboard-share';
 
 // TYPES
 import type { PitcherData } from '@lib/types';
@@ -44,7 +44,6 @@ type DashboardRec = {
 	title: string;
 	pitchers: PitcherData[];
 };
-
 
 /*//////////////////////////////////////////////////
 DATA
@@ -137,18 +136,18 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 		void persist(n);
 	}
 
-	const dashboardOptions: React.ReactNode[] = [];
+	const dashboardOpts: React.ReactNode[] = [];
 	for (const board of dashboards) {
-		dashboardOptions.push(
+		dashboardOpts.push(
 			<SelectItem key={board.id} value={board.id}>
 				{board.title}
 				{board.owner_id === account.id ? ' · creator' : ' · shared'}
 			</SelectItem>,
 		);
 	}
-	const pitcherOptions: React.ReactNode[] = [];
+	const pitcherOpts: React.ReactNode[] = [];
 	for (const pitcher of pitchers) {
-		pitcherOptions.push(
+		pitcherOpts.push(
 			<SelectItem key={pitcher.id} value={pitcher.id}>
 				{pitcher.name} · 0{clamp(pitcher.strikes)}{' '}
 			</SelectItem>,
@@ -228,7 +227,7 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 				<div className='w-full md:w-56'>
 					<p className='mb-2 font-mono text-2xl'>PITCHER</p>
 					{dashboards.length > 1 && (
-						<label className='mb-2 grid gap-1 text-xs text-secondary-2'>
+						<Label className='mb-2 grid gap-1 text-xs text-secondary-2'>
 							SCOREBOARD
 							<Select
 								value={dashboardId ?? ''}
@@ -246,9 +245,9 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 								<SelectTrigger className='border-secondary-5 bg-secondary-11 px-2 text-secondary-1' aria-label='Select scoreboard'>
 									<SelectValue />
 								</SelectTrigger>
-								<SelectContent className='border-secondary-5 bg-secondary-11 text-secondary-1'>{dashboardOptions}</SelectContent>
+								<SelectContent className='border-secondary-5 bg-secondary-11 text-secondary-1'>{dashboardOpts}</SelectContent>
 							</Select>
-						</label>
+						</Label>
 					)}
 					<Select
 						onValueChange={(v: string): void => {
@@ -277,7 +276,7 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 						</SelectTrigger>
 						{/* prettier-ignore */}
 						<SelectContent className='border-secondary-5 bg-primary-1 text-primary-12'>
-							{pitcherOptions}
+							{pitcherOpts}
 							<SelectSeparator />
 							<SelectItem value={ACTION_ADD}>Add pitcher...</SelectItem>
 							<SelectItem disabled={!selPitcher} value={ACTION_DELETE}>{selPitcher ? `Delete ${selPitcher.name}` : 'Delete pitcher'}</SelectItem>
@@ -299,8 +298,13 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 												async () => {
 													await neonData('scoreboard_shares', {
 														method: 'POST',
-														headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-														body: JSON.stringify({ scoreboard_id: currDashboard.id, strikee_email: email }),
+														headers: {
+															Prefer: 'resolution=merge-duplicates,return=minimal',
+														},
+														body: JSON.stringify({
+															scoreboard_id: currDashboard.id,
+															strikee_email: email,
+														}),
 													});
 												},
 												async () => {
@@ -386,7 +390,18 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 
 			{/* IMAGES */}
 			<section className='row-start-3 mt-3 grid h-40 min-h-0 grid-cols-[auto_1fr_1fr_auto] items-stretch bg-primary-1 pr-6'>
-				<div className={cn('row-start-1 flex h-full items-end justify-end', ({ 1: 'col-start-1', 2: 'col-start-2', 3: 'col-start-3' } satisfies Record<1 | 2 | 3, string>)[strikes])}>
+				<div
+					className={cn(
+						'row-start-1 flex h-full items-end justify-end',
+						(
+							{
+								1: 'col-start-1',
+								2: 'col-start-2',
+								3: 'col-start-3',
+							} satisfies Record<1 | 2 | 3, string>
+						)[strikes],
+					)}
+				>
 					<img
 						src={strikes === 3 && flash ? '/images/bridgette/baseball-2.png' : '/images/bridgette/baseball-1.png'}
 						alt='Illustration of Bridgette batting'

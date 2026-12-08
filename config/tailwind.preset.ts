@@ -23,7 +23,12 @@ import scrimGradients from 'tailwindcss-scrim-gradients';
 import plugin from 'tailwindcss/plugin.js';
 
 // TYPES
-import type { Config, PluginAPI, PluginUtils } from 'tailwindcss/types/config';
+import type { Config, PluginAPI } from 'tailwindcss/types/config';
+
+/**
+ * Provides the Tailwind theme lookup used by opacity-aware color callbacks.
+ */
+type PluginUtils = { theme: (path: string) => unknown };
 
 /*//////////////////////////////////////////////////
 HELPERS
@@ -39,7 +44,7 @@ const colorLevels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
  *
  * @returns A Tailwind color callback using the requested opacity.
  */
-function applyOpacityValue(variable: string): (prop: Partial<{ opacityVariable: string; opacityValue: number }>) => string {
+function applyOpacityVal(variable: string): (prop: Partial<{ opacityVariable: string; opacityValue: number }>) => string {
 	return (prop: Partial<{ opacityVariable: string; opacityValue: number }>): string => `rgb(var(${variable}) / ${prop?.opacityValue || '100'})`;
 }
 
@@ -51,7 +56,7 @@ function applyOpacityValue(variable: string): (prop: Partial<{ opacityVariable: 
  *
  * @returns Tailwind color callbacks keyed by their scale steps.
  */
-function colorScale(name: string, includeLegacy = false): Record<number, ReturnType<typeof applyOpacityValue>> {
+function colorScale(name: string, includeLegacy = false): Record<number, ReturnType<typeof applyOpacityVal>> {
 	/**
 	 * Maps one hundred-step palette token to its Tailwind opacity callback.
 	 *
@@ -59,8 +64,8 @@ function colorScale(name: string, includeLegacy = false): Record<number, ReturnT
 	 *
 	 * @returns The numeric level and callback for its legacy custom property.
 	 */
-	function toLegacyColorEntry(n: (typeof legacyColorLevels)[number]): readonly [number, ReturnType<typeof applyOpacityValue>] {
-		return [n, applyOpacityValue(`--${name}${n}`)];
+	function toLegacyColorEntry(n: (typeof legacyColorLevels)[number]): readonly [number, ReturnType<typeof applyOpacityVal>] {
+		return [n, applyOpacityVal(`--${name}${n}`)];
 	}
 	/**
 	 * Maps one numbered palette token to its Tailwind opacity callback.
@@ -69,8 +74,8 @@ function colorScale(name: string, includeLegacy = false): Record<number, ReturnT
 	 *
 	 * @returns The level and callback for its numbered custom property.
 	 */
-	function toNumberedColorEntry(n: (typeof colorLevels)[number]): readonly [number, ReturnType<typeof applyOpacityValue>] {
-		return [n, applyOpacityValue(`--${name}-${n}`)];
+	function toNumberedColorEntry(n: (typeof colorLevels)[number]): readonly [number, ReturnType<typeof applyOpacityVal>] {
+		return [n, applyOpacityVal(`--${name}-${n}`)];
 	}
 	return Object.fromEntries([...(includeLegacy ? legacyColorLevels.map(toLegacyColorEntry) : []), ...colorLevels.map(toNumberedColorEntry)]);
 }
@@ -119,12 +124,28 @@ const preset: Omit<Config, 'content'> = {
 			keyframes: {
 				fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
 				shimmer: {
-					'0%, 20%': { maskPosition: '0 0', backgroundClip: 'text', maskImage: 'linear-gradient(110deg,white,45%,rgba(0,0,0,0.6),55%,white)', maskSize: '250% 100%' },
-					'80%, 100%': { maskPosition: '-200% 0', backgroundClip: 'text', maskImage: 'linear-gradient(110deg,white,45%,rgba(0,0,0,0.6),55%,white)', maskSize: '250% 100%' },
+					'0%, 20%': {
+						maskPosition: '0 0',
+						backgroundClip: 'text',
+						maskImage: 'linear-gradient(110deg,white,45%,rgba(0,0,0,0.6),55%,white)',
+						maskSize: '250% 100%',
+					},
+					'80%, 100%': {
+						maskPosition: '-200% 0',
+						backgroundClip: 'text',
+						maskImage: 'linear-gradient(110deg,white,45%,rgba(0,0,0,0.6),55%,white)',
+						maskSize: '250% 100%',
+					},
 				},
-				wiggle: { '0%, 100%': { transform: transform + 'rotate(-2deg)' }, '50%': { transform: transform + 'rotate(2deg)' } },
+				wiggle: {
+					'0%, 100%': { transform: transform + 'rotate(-2deg)' },
+					'50%': { transform: transform + 'rotate(2deg)' },
+				},
 				blink: { '0%,70%,100%': { opacity: '1' }, '20%,50%': { opacity: '0' } },
-				scaleIn: { '0%': { transform: transform + 'scale(0.95)', opacity: '0' }, '100%': { transform: transform + 'scale(1)', opacity: '1' } },
+				scaleIn: {
+					'0%': { transform: transform + 'scale(0.95)', opacity: '0' },
+					'100%': { transform: transform + 'scale(1)', opacity: '1' },
+				},
 				error: {
 					'10%, 90%': { transform: transform + 'translateX(-1px)' },
 					'20%, 80%': { transform: transform + 'translateX(2px)' },
@@ -151,15 +172,17 @@ const preset: Omit<Config, 'content'> = {
 				primary: colorScale('primary', true),
 				gray: colorScale('gray'),
 				secondary: colorScale('secondary', true),
-				accent: applyOpacityValue('--accent'),
-				'accent-foreground': applyOpacityValue('--accent-foreground'),
-				ring: applyOpacityValue('--ring'),
-				background: applyOpacityValue('--background'),
+				accent: applyOpacityVal('--accent'),
+				'accent-foreground': applyOpacityVal('--accent-foreground'),
+				ring: applyOpacityVal('--ring'),
+				background: applyOpacityVal('--background'),
 			},
-			ringColor: { ring: applyOpacityValue('--ring') },
-			ringOffsetColor: { background: applyOpacityValue('--background') },
+			ringColor: { ring: applyOpacityVal('--ring') },
+			ringOffsetColor: { background: applyOpacityVal('--background') },
 			scale: { 175: '1.75', 200: '2' },
-			minWidth: ({ theme }: PluginUtils): Record<string, string> => ({ ...(theme('maxWidth') as Record<string, string>) }),
+			minWidth: ({ theme }: PluginUtils): Record<string, string> => ({
+				...(theme('maxWidth') as Record<string, string>),
+			}),
 			// Simple 20 column grid
 			gridTemplateColumns: { 20: 'repeat(20, minmax(0, 1fr))' },
 			// Simple 20 row grid
@@ -198,10 +221,18 @@ const preset: Omit<Config, 'content'> = {
 							'code::before': false,
 							'code::after': false,
 							strong: { color: 'inherit' },
-							a: { position: 'relative', fontWeight: theme('fontWeight.semibold'), textDecoration: 'underline', textUnderlineOffset: '3px' },
+							a: {
+								position: 'relative',
+								fontWeight: theme('fontWeight.semibold'),
+								textDecoration: 'underline',
+								textUnderlineOffset: '3px',
+							},
 							'h1, h2, h3, h4, h5, h6': { color: 'inherit' },
 							'a:hover': { textUnderlineOffset: '3px' },
-							blockquote: { color: 'var(--primary-7)', borderLeftColor: 'rgba(var(--primary-7), 0.5)' },
+							blockquote: {
+								color: 'var(--primary-7)',
+								borderLeftColor: 'rgba(var(--primary-7), 0.5)',
+							},
 							'li::marker': { color: 'var(--primary-7)' },
 						},
 					},
@@ -219,7 +250,7 @@ const preset: Omit<Config, 'content'> = {
 			addVariant('hocus', ['&:hover', '&:focus']);
 			addVariant('hocus-visible', ['&:hover', '&:focus-visible']);
 			addVariant('enabled', '&:not(:disabled)');
-			matchVariant('*', (value: string): string => `:where(& > ${value.replace(/_/g, ' ')})`, { values: { DEFAULT: '*' } });
+			matchVariant('*', (val: string): string => `:where(& > ${val.replace(/_/g, ' ')})`, { values: { DEFAULT: '*' } });
 		}),
 	],
 };

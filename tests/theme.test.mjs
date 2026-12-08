@@ -1,11 +1,13 @@
 /**
  * tests/theme.test.mjs
+ * Verifies theme configuration and stylesheet contracts.
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
+// API
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';

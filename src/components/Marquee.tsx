@@ -1,13 +1,18 @@
 /**
  * src/components/Marquee.tsx
+ * Renders a scrolling text marquee with reduced-motion support.
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
-import React, { useEffect, useRef, useState } from 'react';
+// API
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@utils';
+
+// COMPONENTS
+import React from 'react';
 
 /*//////////////////////////////////////////////////
 COMPONENTS

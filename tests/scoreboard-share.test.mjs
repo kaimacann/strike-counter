@@ -1,11 +1,13 @@
 /**
  * tests/scoreboard-share.test.mjs
+ * Verifies invitation persistence and clipboard behavior.
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
+// API
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';

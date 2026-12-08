@@ -1,11 +1,13 @@
 /**
  * tests/api.test.mjs
+ * Verifies Neon API request construction and error handling.
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
+// API
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';

@@ -1,11 +1,13 @@
 /**
  * tests/pitchers.test.mjs
+ * Verifies pitcher normalization and strike-count boundaries.
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
+// API
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { clampStrikeCount, coercePitchers } from '../src/lib/pitchers.ts';
