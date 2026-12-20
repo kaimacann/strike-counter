@@ -13,10 +13,30 @@
 		"dev": "pnpm --workspace-root run terra:update-latest && cd .. && mkdir -p dist/cache/astro-types && astro dev --config config/astro.config.mjs --open",
 		"build": "cd .. && mkdir -p dist/cache/astro-types && astro build --config config/astro.config.mjs",
 		"check": "cd .. && astro check --config config/astro.config.mjs --tsconfig config/tsconfig.json",
-		"test": "cd .. && mkdir -p tests/results && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=tests/results/junit.xml tests/*.test.mjs"
+		"test": "cd .. && mkdir -p tests/results && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=tests/results/junit.xml tests/*.test.mjs",
+		"auth:migrate": "terra-auth migrate --yes"
 	},
 	"devDependencies": {
+		"@emnapi/runtime": "1.11.3",
 		"prettier": "^3.9.6",
 		"prettier-plugin-astro": "1.1.1"
+	},
+	"dependencies": {},
+	"terra": {
+		"auth": {
+			"database": {
+				"provider": "postgres",
+				"urlEnv": "DATABASE_URL"
+			},
+			"emailVerification": {
+				"required": true
+			},
+			"registration": {
+				"enabled": true
+			},
+			"methods": {
+				"emailPassword": true
+			}
+		}
 	}
 }

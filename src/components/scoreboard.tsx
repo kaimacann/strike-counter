@@ -12,7 +12,7 @@ IMPORTS
 // API
 import { cn } from '@utils';
 import { useEffect, useRef, useState } from 'react';
-import { neonData } from '../lib/neon';
+import { scoreboardApi } from '../lib/scoreboard-api';
 import { notifyError } from '../lib/error-notifications';
 import { clampStrikeCount as clamp, coercePitchers as coerce } from '../lib/pitchers';
 import { persistShareAndCopyLink } from '../lib/scoreboard-share';
@@ -111,14 +111,7 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 	async function persist(nPitchers: PitcherData[]): Promise<void> {
 		try {
 			if (!dashboardId) throw new Error('Choose a scoreboard before saving.');
-			await neonData<DashboardRec[]>(`scoreboards?id=eq.${encodeURIComponent(dashboardId)}`, {
-				method: 'PATCH',
-				headers: { Prefer: 'return=representation' },
-				body: JSON.stringify({
-					pitchers: nPitchers,
-					updated_at: new Date().toISOString(),
-				}),
-			});
+			await scoreboardApi<DashboardRec[]>(`/api/scoreboards`, { method: 'PATCH', body: JSON.stringify({ id: dashboardId, pitchers: nPitchers }) });
 		} catch (caught: unknown) {
 			notifyError('Scoreboard save', caught, 'Failed to sync dashboard.');
 		}
@@ -158,11 +151,10 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 	useEffect(() => {
 		void (async (): Promise<void> => {
 			try {
-				let recs = await neonData<DashboardRec[]>('scoreboards?select=id,owner_id,title,pitchers&order=created_at.asc');
+				let recs = await scoreboardApi<DashboardRec[]>('/api/scoreboards');
 				if (!recs.length) {
-					recs = await neonData<DashboardRec[]>('scoreboards?select=id,owner_id,title,pitchers', {
+					recs = await scoreboardApi<DashboardRec[]>('/api/scoreboards', {
 						method: 'POST',
-						headers: { Prefer: 'return=representation' },
 						body: JSON.stringify({
 							title: 'Bridgette’s Strikes',
 							pitchers: [
@@ -295,11 +287,8 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 										setShareMsg(
 											(await persistShareAndCopyLink(
 												async () => {
-													await neonData('scoreboard_shares', {
+											await scoreboardApi('/api/scoreboard-shares', {
 														method: 'POST',
-														headers: {
-															Prefer: 'resolution=merge-duplicates,return=minimal',
-														},
 														body: JSON.stringify({
 															scoreboard_id: currDashboard.id,
 															strikee_email: email,

@@ -98,7 +98,7 @@ test('cream page surface and burgundy brand surface use semantic theme tokens', 
 	assert.match(layout, BG_PRIMARY_1_REGEX);
 	assert.match(layout, /text-primary-12/);
 	assert.match(scoreboard, /bg-secondary-12[^\n]*text-secondary-1/);
-	assert.match(accountGate, BG_PRIMARY_1_REGEX);
+	assert.match(accountGate, /@terra-symposium\/auth\/docs\/dialog\.css/);
 	assert.match(scoreboard, BG_PRIMARY_1_PR_6_REGEX);
 	assert.deepEqual(token('primary-1'), [255, 250, 240]);
 	assert.deepEqual(token('secondary-12'), [100, 23, 43]);

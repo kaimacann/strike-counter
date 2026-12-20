@@ -10,6 +10,7 @@ IMPORTS
 // API
 import { terraErrBoundaryIntegration as __terraErrBoundaryIntegration } from '@terra-symposium/boundaries/astro-integration';
 import react from '@astrojs/react';
+import netlify from '@astrojs/netlify';
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
 
@@ -19,7 +20,8 @@ export default defineConfig({
 	outDir: fileURLToPath(new URL('../dist/site/', import.meta.url)),
 	cacheDir: fileURLToPath(new URL('../dist/cache/astro/', import.meta.url)),
 	server: { port: 4030, strictPort: true },
-	output: 'static',
+	output: 'server',
+	adapter: netlify(),
 	integrations: [__terraErrBoundaryIntegration(), react()],
 	vite: {
 		cacheDir: fileURLToPath(new URL('../dist/cache/vite/', import.meta.url)),

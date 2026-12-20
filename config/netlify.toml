@@ -6,11 +6,6 @@ publish = "dist/site"
 NODE_VERSION = "22.19.0"
 NPM_FLAGS = "--include=optional"
 
-[[redirects]]
-from = "/*"
-to = "/index.html"
-status = 200
-
 [[headers]]
 for = "/*"
 

@@ -33,7 +33,11 @@
 		"react": "19.2.7",
 		"react-dom": "19.2.7",
 		"sonner": "^2.0.8",
-		"tailwind-merge": "^2.6.0"
+		"tailwind-merge": "^2.6.0",
+		"@astrojs/netlify": "^8.2.15",
+		"@terra-symposium/auth": "latest",
+		"better-auth": "latest",
+		"pg": "latest"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",

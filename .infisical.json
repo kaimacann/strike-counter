@@ -1,0 +1,6 @@
+{
+  "workspaceId": "1ef1580d-60ec-49a0-93fe-fbecb50f59ad",
+  "defaultEnvironment": "dev",
+  "defaultSecretPath": "/",
+  "domain": "https://app.infisical.com/api"
+}
