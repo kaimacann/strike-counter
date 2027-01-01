@@ -90,7 +90,7 @@
 		"github": true
 	},
 	"security": {
-		"runtimeRoots": ["scripts/hygiene-runner.mjs"],
+		"runtimeRoots": ["scripts/hygiene-runner.mjs", "src/server/auth-server.ts"],
 		"clientRoots": ["src/components", "src/lib"]
 	},
 	"languageProfiles": ["c", "java", "python"],

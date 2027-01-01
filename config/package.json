@@ -17,7 +17,6 @@
 		"auth:migrate": "terra-auth migrate --yes"
 	},
 	"devDependencies": {
-		"@emnapi/runtime": "1.11.3",
 		"prettier": "^3.9.6",
 		"prettier-plugin-astro": "1.1.1"
 	},

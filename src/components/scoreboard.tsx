@@ -287,7 +287,7 @@ function ScoreboardContent({ account, signOut }: { account: { id: string; email:
 										setShareMsg(
 											(await persistShareAndCopyLink(
 												async () => {
-											await scoreboardApi('/api/scoreboard-shares', {
+													await scoreboardApi('/api/scoreboard-shares', {
 														method: 'POST',
 														body: JSON.stringify({
 															scoreboard_id: currDashboard.id,

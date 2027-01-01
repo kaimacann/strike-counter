@@ -10,6 +10,9 @@ IMPORTS
 // COMPONENTS
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AccountGate from '../components/account-gate';
+
+// The public shell hydrates on the client. API routes remain server-rendered.
+export const prerender = true;
 ---
 
 <SiteLayout title='Community Scoreboard' desc='A shared community baseball scoreboard.'>
